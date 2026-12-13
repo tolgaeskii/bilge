@@ -1,32 +1,34 @@
 # bilge
 
-Open work on **Bilge**, the open-weight Turkish language model family released by TÜBİTAK BİLGEM: measurements, quantized builds, tooling and a Turkish tool-use model.
+Open work on **Bilge**, the open-weight Turkish language model family released by TÜBİTAK BİLGEM: measurements, quantized builds, tooling and, soon, a Turkish chat and tool-use model.
 
 **Built with Bilge** — https://bilge.gov.tr/license
 
-> This is an independent community project. It is not affiliated with, endorsed, tested or certified by TÜBİTAK or TÜBİTAK BİLGEM.
+> Independent community project. Not affiliated with, endorsed, tested or certified by TÜBİTAK or TÜBİTAK BİLGEM.
 
-## Planned work
+## Articles (Turkish; English versions coming)
 
-| # | Topic | Status |
+| # | Article | Finding |
 |---|---|---|
-| 1 | How community GGUF builds split Turkish apostrophe suffixes (`Ankara'da`, `İstanbul'dan`) | in progress |
-| 2 | Full quant ladder of Bilge-9B (IQ1_S → Q8_0) with a Turkish importance matrix, measured against BF16 | in progress |
-| 3 | Turkish safety test set and comparison of Bilge variants | planned |
-| 4 | Bilge-9B with Turkish chat and tool calling | planned |
+| 1 | [Bilge'nin Türkçe kesme eklerini nasıl okuduğu](articles/01-kesme-ekleri/) | 9 of 29 community Bilge-9B GGUFs use an English pre-tokenizer that splits Turkish apostrophe suffixes; with the same weights this costs 3.8% (Llama 3 rule) to 14.5% (Qwen 3.5 rule) more bits per character on Turkish text. |
+| 2 | [Bilge-9B'nin 27 küçültülmüş sürümü](articles/02-kuantlar/) | Every quant from IQ1_S to Q8_0 measured against BF16; a Turkish importance matrix cuts divergence by 29% at Q4_K_M. |
+| 3 | [Hangi kartta hangi sürüm](articles/03-kart-rehberi/) | Practical guide: IQ4_XS for 8 GB, Q5_K_M for 12 GB, Q8_0 for 16 GB+. |
 
-Every claim in this repository comes with the script and data needed to reproduce it.
+## Models
 
----
+- [tolgaeskii/Pinn-Bilge-9B-GGUF](https://huggingface.co/tolgaeskii/Pinn-Bilge-9B-GGUF): 27 quants + BF16, correct `bilge` pre-tokenizer, Turkish importance matrix, SHA256 list.
 
-# bilge (Türkçe)
+## Contents
 
-TÜBİTAK BİLGEM'in açık ağırlıklı Türkçe dil modeli ailesi **Bilge** üzerine açık çalışmalar: ölçümler, küçültülmüş sürümler, araçlar ve araç kullanabilen Türkçe bir model.
+| Folder | |
+|---|---|
+| `articles/` | write-ups with figures |
+| `data/` | raw measurement results |
+| `scripts/` | scripts to reproduce every number (`fix_pre.py` rewrites the pre-tokenizer field of an existing GGUF) |
+| `hf/` | model card source |
 
-> Bağımsız bir topluluk çalışmasıdır; TÜBİTAK veya TÜBİTAK BİLGEM ile bağlantılı değildir, onların onayını, testini veya sertifikasını taşımaz.
-
-Her iddia, tekrar üretmek için gereken betik ve veriyle birlikte paylaşılır.
+Every claim comes with the script and data needed to reproduce it. Community GGUF files are untrusted input: open them in an isolated environment.
 
 ## License
 
-Code in this repository: Apache License 2.0. Bilge models and their derivatives: TÜBİTAK Bilge Community License 1.0 (https://bilge.gov.tr/license).
+Code: Apache License 2.0. Bilge models and their derivatives: TÜBİTAK Bilge Community License 1.0 (https://bilge.gov.tr/license). Evaluation text: BILGE-Wiki-Tr-Plus (CC-BY 4.0); calibration text: BILGE-Synthetic-Web (Apache 2.0), both by TÜBİTAK BİLGEM.

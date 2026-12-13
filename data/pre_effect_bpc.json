@@ -1,0 +1,48 @@
+{
+ "genel": {
+  "bilge": {
+   "token": 88208,
+   "karakter": 400000,
+   "ppl": 11.2581,
+   "bit_karakter": 0.7703,
+   "fark_%": 0.0
+  },
+  "llama-bpe": {
+   "token": 89157,
+   "karakter": 400000,
+   "ppl": 12.0207,
+   "bit_karakter": 0.7996,
+   "fark_%": 3.8
+  },
+  "qwen35": {
+   "token": 95838,
+   "karakter": 400000,
+   "ppl": 12.8277,
+   "bit_karakter": 0.882,
+   "fark_%": 14.5
+  }
+ },
+ "kesmeli": {
+  "bilge": {
+   "token": 47099,
+   "karakter": 212035,
+   "ppl": 12.1392,
+   "bit_karakter": 0.8,
+   "fark_%": 0.0
+  },
+  "llama-bpe": {
+   "token": 48048,
+   "karakter": 212035,
+   "ppl": 12.8496,
+   "bit_karakter": 0.8347,
+   "fark_%": 4.34
+  },
+  "qwen35": {
+   "token": 51656,
+   "karakter": 212035,
+   "ppl": 14.2693,
+   "bit_karakter": 0.9342,
+   "fark_%": 16.78
+  }
+ }
+}

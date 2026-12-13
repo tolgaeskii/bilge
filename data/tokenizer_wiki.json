@@ -1,0 +1,32 @@
+{
+ "LLAMA3": {
+  "parca_bilge": 2211196,
+  "parca": 2227895,
+  "artis": 0.76,
+  "farkli_kelime": 16884,
+  "farkli_oran": 1.22,
+  "kesmeli_farkli": 16769,
+  "kesmeli_farkli_oran": 32.1,
+  "kesme_disi_farkli": 115
+ },
+ "DBRX": {
+  "parca_bilge": 2211196,
+  "parca": 2227895,
+  "artis": 0.76,
+  "farkli_kelime": 16884,
+  "farkli_oran": 1.22,
+  "kesmeli_farkli": 16769,
+  "kesmeli_farkli_oran": 32.1,
+  "kesme_disi_farkli": 115
+ },
+ "QWEN35": {
+  "parca_bilge": 2211196,
+  "parca": 2321090,
+  "artis": 4.97,
+  "farkli_kelime": 59422,
+  "farkli_oran": 4.31,
+  "kesmeli_farkli": 19250,
+  "kesmeli_farkli_oran": 36.8,
+  "kesme_disi_farkli": 40172
+ }
+}
