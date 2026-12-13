@@ -1,4 +1,4 @@
-# bilge-tr
+# bilge
 
 Open work on **Bilge**, the open-weight Turkish language model family released by TÜBİTAK BİLGEM: measurements, quantized builds, tooling and a Turkish tool-use model.
 
@@ -19,7 +19,7 @@ Every claim in this repository comes with the script and data needed to reproduc
 
 ---
 
-# bilge-tr (Türkçe)
+# bilge (Türkçe)
 
 TÜBİTAK BİLGEM'in açık ağırlıklı Türkçe dil modeli ailesi **Bilge** üzerine açık çalışmalar: ölçümler, küçültülmüş sürümler, araçlar ve araç kullanabilen Türkçe bir model.
 
