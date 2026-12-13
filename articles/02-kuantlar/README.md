@@ -1,6 +1,6 @@
 # Bilge-9B'nin 27 küçültülmüş sürümü: hangisi ne kadar kaliteli?
 
-*Tolga Eski · Aralık 2026*
+*Tolga Eski · Aralık 2026 · [English](README_en.md)*
 
 > **Bulgu:** Bilge-9B'yi IQ1_S'den Q8_0'a 27 seviyede küçülttük ve her birini asıl modelle karşılaştırdık. Türkçe metinle ayarlanmış küçültme, aynı boyutta asıl modelden sapmayı %29 azaltıyor.
 > **Sayı:** Q4_K_M (5,5 GB) asıl modelle aynı sonraki kelimeyi %92,3 oranında seçiyor; IQ1_S (2,3 GB) yalnız %59,4.

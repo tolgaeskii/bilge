@@ -1,6 +1,6 @@
 # Bilge-9B'yi kendi bilgisayarınızda çalıştırmak: hangi kartta hangi sürüm?
 
-*Tolga Eski · Aralık 2026*
+*Tolga Eski · Aralık 2026 · [English](README_en.md)*
 
 > **Kısaca:** 8 GB'lık kartta IQ4_XS, 12 GB'ta Q5_K_M, 16 GB ve üstünde Q8_0. Daha küçük cihazlar için IQ3_M ve IQ2_M.
 > **Dayanak:** 27 sürümün Türkçe metinde ölçülen kalitesi ([önceki yazı](../02-kuantlar/)).

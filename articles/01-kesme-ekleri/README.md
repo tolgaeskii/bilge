@@ -1,6 +1,6 @@
 # Bilge'nin Türkçe kesme eklerini nasıl okuduğu: topluluk GGUF dosyalarında gizli bir uyumsuzluk
 
-*Tolga Eski · Aralık 2026*
+*Tolga Eski · Aralık 2026 · [English](README_en.md)*
 
 > **Bulgu:** Bilge-9B'nin topluluk GGUF dosyalarının 9'u Türkçe kesme eklerini yanlış bölen bir kural kullanıyor.
 > **Sayı:** Aynı ağırlıklarla bu, Türkçe metinde karakter başına %3,8 ile %14,5 arası daha kötü tahmin demek.

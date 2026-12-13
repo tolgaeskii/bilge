@@ -6,13 +6,13 @@ Open work on **Bilge**, the open-weight Turkish language model family released b
 
 > Independent community project. Not affiliated with, endorsed, tested or certified by TÜBİTAK or TÜBİTAK BİLGEM.
 
-## Articles (Turkish; English versions coming)
+## Articles
 
 | # | Article | Finding |
 |---|---|---|
-| 1 | [Bilge'nin Türkçe kesme eklerini nasıl okuduğu](articles/01-kesme-ekleri/) | 9 of 29 community Bilge-9B GGUFs use an English pre-tokenizer that splits Turkish apostrophe suffixes; with the same weights this costs 3.8% (Llama 3 rule) to 14.5% (Qwen 3.5 rule) more bits per character on Turkish text. |
-| 2 | [Bilge-9B'nin 27 küçültülmüş sürümü](articles/02-kuantlar/) | Every quant from IQ1_S to Q8_0 measured against BF16; a Turkish importance matrix cuts divergence by 29% at Q4_K_M. |
-| 3 | [Hangi kartta hangi sürüm](articles/03-kart-rehberi/) | Practical guide: IQ4_XS for 8 GB, Q5_K_M for 12 GB, Q8_0 for 16 GB+. |
+| 1 | How Bilge reads Turkish apostrophe suffixes ([EN](articles/01-kesme-ekleri/README_en.md) · [TR](articles/01-kesme-ekleri/README.md)) | 9 of 29 community Bilge-9B GGUFs use an English pre-tokenizer that splits Turkish apostrophe suffixes; with the same weights this costs 3.8% (Llama 3 rule) to 14.5% (Qwen 3.5 rule) more bits per character on Turkish text. |
+| 2 | 27 quantized versions of Bilge-9B ([EN](articles/02-kuantlar/README_en.md) · [TR](articles/02-kuantlar/README.md)) | Every quant from IQ1_S to Q8_0 measured against BF16; a Turkish importance matrix cuts divergence by 29% at Q4_K_M. |
+| 3 | Which file for which card ([EN](articles/03-kart-rehberi/README_en.md) · [TR](articles/03-kart-rehberi/README.md)) | Practical guide: IQ4_XS for 8 GB, Q5_K_M for 12 GB, Q8_0 for 16 GB+. |
 
 ## Models
 
