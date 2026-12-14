@@ -1,0 +1,31 @@
+{
+ "skipped": 0,
+ "counts": {
+  "repositories": 29,
+  "pre_correct": 20,
+  "chat_template": 10,
+  "template_accepts_tools": 1,
+  "wrong_pre_with_template": 4,
+  "wrong_pre_without_template": 5,
+  "chatml": 8,
+  "chatml_with_auto_bos": 7,
+  "imatrix_recorded": 10,
+  "sha256_list": 5,
+  "license_in_card": 29,
+  "license_in_gguf": 21,
+  "pickle_files": 0,
+  "script_files": 2,
+  "local_path_in_metadata": 0
+ },
+ "downloads": {
+  "all": 41360,
+  "wrong_pre": 15038
+ },
+ "distinct_values": {
+  "tokenizer.ggml.tokens": 1,
+  "tokenizer.ggml.token_type": 1,
+  "tokenizer.ggml.merges": 1,
+  "tokenizer.ggml.eos_token_id": 1,
+  "qwen3.context_length": 1
+ }
+}
