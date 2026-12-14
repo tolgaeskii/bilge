@@ -117,8 +117,6 @@ Repoların tam listesi ve hangi dosyanın okunduğu `data/pre_scan.json` dosyas�
 
 **Eğitim yapanlar için.** Sohbet ya da talimat eğitimi Hugging Face `transformers` ile yapıldıysa model eğitim sırasında Bilge'nin doğru kuralını görmüştür. Sorun yalnız GGUF dosyasında ortaya çıkar: eğitim doğru kuralla, kullanım yanlış kuralla yapılır. Bu yüzden düzeltme yeniden eğitim istemez; yalnız GGUF dosyasındaki alanın değişmesi yeter.
 
-Bu bulguyu ilgili dosyaların sahiplerine de bildiriyoruz.
-
 ## Sınırlar
 
 - Ölçüm metni Vikipedi. Sohbet, haber ya da teknik metinde kesme işaretli kelime oranı ve dolayısıyla kayıp farklı olabilir.

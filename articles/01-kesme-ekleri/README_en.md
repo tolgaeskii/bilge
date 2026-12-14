@@ -117,8 +117,6 @@ The full list and the file read from each repository is in `data/pre_scan.json`.
 
 **People fine-tuning.** If the chat or instruction training was done with Hugging Face `transformers`, the model saw Bilge's correct rule during training. The problem appears only in the GGUF file, so the fix needs no retraining: only the field in the GGUF file has to change.
 
-We are also reporting this to the owners of the affected files.
-
 ## Limitations
 
 - The text is Wikipedia. Chat, news or technical text may contain a different share of apostrophe words, and so a different loss.
