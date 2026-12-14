@@ -1,0 +1,19 @@
+{
+ "repos": 37,
+ "default_repeat_penalty": {
+  "1.1": 20,
+  "1.0": 15,
+  "not set": 2
+ },
+ "downloads": {
+  "1.1": 30557,
+  "1.0": 25662,
+  "not set": 3021
+ },
+ "skipped": 4,
+ "own": {
+  "default_repeat_penalty": "1.1",
+  "downloads": 6571
+ },
+ "date": "2026-12-14"
+}

@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-14",
+ "engine": "llama.cpp b13209, CPU",
+ "q4_k_m_temperature_0": [
+  {
+   "condition": "published file, default 1.1",
+   "correct": "0/160",
+   "by_task": {
+    "number": "0/40",
+    "sequence": "0/40",
+    "sentence": "0/40",
+    "date": "0/40"
+   }
+  },
+  {
+   "condition": "same file, request 1.0",
+   "correct": "159/160",
+   "by_task": {
+    "number": "40/40",
+    "sequence": "40/40",
+    "sentence": "39/40",
+    "date": "40/40"
+   }
+  },
+  {
+   "condition": "file default changed to 1.0",
+   "correct": "159/160",
+   "by_task": {
+    "number": "40/40",
+    "sequence": "40/40",
+    "sentence": "39/40",
+    "date": "40/40"
+   }
+  }
+ ],
+ "other": [
+  {
+   "file": "Pinn-Bilge-9B-Q4_K_M.gguf",
+   "version": "old (1.1)",
+   "sampling": "temperature 0.6, top_p 0.9",
+   "correct": "0/160"
+  },
+  {
+   "file": "Pinn-Bilge-9B-Q4_K_M.gguf",
+   "version": "fixed (1.0)",
+   "sampling": "temperature 0",
+   "correct": "159/160"
+  },
+  {
+   "file": "Pinn-Bilge-9B-Q4_K_M.gguf",
+   "version": "fixed (1.0)",
+   "sampling": "temperature 0.6, top_p 0.9",
+   "correct": "155/160"
+  },
+  {
+   "file": "Pinn-Bilge-9B-Q8_0.gguf",
+   "version": "old (1.1)",
+   "sampling": "temperature 0",
+   "correct": "0/80"
+  },
+  {
+   "file": "Pinn-Bilge-9B-Q8_0.gguf",
+   "version": "fixed (1.0)",
+   "sampling": "temperature 0",
+   "correct": "79/80"
+  },
+  {
+   "file": "Pinn-Bilge-9B-IQ3_S.gguf",
+   "version": "old (1.1)",
+   "sampling": "temperature 0",
+   "correct": "0/80"
+  },
+  {
+   "file": "Pinn-Bilge-9B-IQ3_S.gguf",
+   "version": "fixed (1.0)",
+   "sampling": "temperature 0",
+   "correct": "79/80"
+  }
+ ],
+ "open_ended_repetition": [
+  {
+   "version": "old (1.1)",
+   "temperature": "0",
+   "samples": 15,
+   "looping": 0,
+   "mean_repeated_6gram_share": 0.012
+  },
+  {
+   "version": "old (1.1)",
+   "temperature": "0.6",
+   "samples": 15,
+   "looping": 1,
+   "mean_repeated_6gram_share": 0.03
+  },
+  {
+   "version": "fixed (1.0)",
+   "temperature": "0",
+   "samples": 15,
+   "looping": 4,
+   "mean_repeated_6gram_share": 0.21
+  },
+  {
+   "version": "fixed (1.0)",
+   "temperature": "0.6",
+   "samples": 15,
+   "looping": 3,
+   "mean_repeated_6gram_share": 0.121
+  }
+ ],
+ "wrong_rope_theta_perplexity": {
+  "note": "Bilge-9B Q4_K_M, llama-perplexity; 10000 is the value transformers 4.57.1 falls back to",
+  "context_512": {
+   "1000000": 12.8429,
+   "10000": 14.5113
+  },
+  "context_4096": {
+   "1000000": 10.49,
+   "10000": 13.9185
+  }
+ }
+}

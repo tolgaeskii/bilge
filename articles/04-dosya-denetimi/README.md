@@ -8,7 +8,7 @@
 
 Bir GGUF dosyası yalnız ağırlık taşımaz. Sözlük, kelime bölme kuralı, sohbet şablonu, durma belirteci ve lisans da dosyanın başındadır. Bunlardan biri yanlışsa model yine açılır ve yazı üretir; kullanıcı sorunu çoğu zaman modelin kendisinden sanır.
 
-13 Aralık 2026'da Hugging Face'teki 29 Bilge-9B GGUF reposunun başlıklarını ağırlıkları indirmeden okuduk. Sonuçları toplu veriyoruz, repo adı vermiyoruz.
+13 Aralık 2026'da Hugging Face'teki 29 Bilge-9B GGUF reposunun başlıklarını ağırlıkları indirmeden okuduk. Sonuçları toplu veriyoruz, bu yazıda repo adı vermiyoruz.
 
 ## Sonuçlar
 
@@ -29,9 +29,9 @@ Bir GGUF dosyası yalnız ağırlık taşımaz. Sözlük, kelime bölme kuralı,
 
 ## Ne anlama geliyor?
 
-**Sözlükte değişiklik yok.** Özel belirteçlerin başka bir metne bağlanması, dosya düzeyinde gizlenebilecek bir değişikliktir. 144.000 girdinin özeti 29 repoda aynı.
+**Sözlük bütün repolarda aynı.** Özel belirteçlerin başka bir metne bağlanması, dosya düzeyinde gizlenebilecek bir değişikliktir. 144.000 girdinin özeti 29 repoda aynı.
 
-**Yanlış kural sohbet sürümlerinde daha sık.** Şablonu olan 10 reponun 4'ünde, şablonu olmayan 19 reponun 5'inde kural yanlış. Yanlış kuralın maliyetini [ilk yazıda](../01-kesme-ekleri/README.md) ölçmüştük. 13 Aralık'ta bu 9 repo toplam 41.360 indirmenin %36'sını alıyordu.
+**Farklı kural hem sohbet sürümlerinde hem ham dosyalarda var.** Şablonu olan 10 reponun 4'ünde, şablonu olmayan 19 reponun 5'inde kural Bilge'ninki değil; örneklem küçük olduğu için aradaki farktan sonuç çıkarmıyoruz. Yanlış kuralın maliyetini [ilk yazıda](../01-kesme-ekleri/README.md) ölçmüştük. 13 Aralık'ta bu 9 repo toplam 41.360 indirmenin %36'sını alıyordu.
 
 **Başlangıç belirteci iki kez eklenebilir.** Bilge'de başlangıç belirteci `<|im_start|>`, yani ChatML şablonunun da ilk belirteci. ChatML kullanan 8 reponun 7'sinde "başa otomatik ekle" ayarı açık. Uygulama yinelenen belirteci ayıklamazsa metin iki `<|im_start|>` ile başlar. Bunun olup olmadığı uygulamaya bağlı; etkisini ölçmedik.
 
@@ -46,6 +46,7 @@ Bir GGUF dosyası yalnız ağırlık taşımaz. Sözlük, kelime bölme kuralı,
 3. Şablon `<|im_start|>` ile başlıyorsa başa otomatik ekleme ayarını kontrol edin.
 4. SHA256 listesi ekleyin.
 5. Lisansı GGUF alanına da yazın.
+6. Tekrar cezası varsayılanına (`general.sampling.penalty_repeat`) bakın; Bilge'de 1,0 olsun. Nedeni [6. yazıda](../06-tekrar-cezasi/README.md).
 
 ## Yöntem
 

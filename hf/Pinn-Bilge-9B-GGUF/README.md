@@ -24,25 +24,33 @@ tags:
 > Quantized from [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base), developed by TÜBİTAK BİLGEM.
 > This is an independent community release. It is not affiliated with, endorsed, tested or certified by TÜBİTAK or TÜBİTAK BİLGEM.
 
-All 27 llama.cpp quantization types from IQ1_S to Q8_0, plus the BF16 conversion. What is different from other Bilge GGUF uploads:
+**Article:** [The wrong pre-tokenizer costs Turkish more than 4-bit quantization](https://huggingface.co/tolgaeskii/Pinn-Bilge-9B-GGUF/blob/main/ARTICLE.md)
 
-1. **Correct Turkish pre-tokenizer (`tokenizer.ggml.pre = bilge`).** 9 of 29 Bilge-9B GGUF repositories on Hugging Face use an English-oriented rule (`llama-bpe`, `dbrx`, `qwen35`) that splits Turkish apostrophe suffixes (`Ankara'da` → `Ankara | 'd | a`). With the same weights, the Llama 3 rule costs **3.8%** more bits per character on Turkish text and the Qwen 3.5 rule **14.5%**. Details: [article](https://github.com/tolgaeskii/bilge).
-2. **Turkish importance matrix.** Calibrated on TÜBİTAK's own Turkish data (BILGE-Synthetic-Web, Apache 2.0). At Q4_K_M it reduces divergence from BF16 by **29%** compared with the same quant without an importance matrix.
+> **Update, December 14, 2026: please use a repetition penalty of 1.0.** Files downloaded before this date carry the base model's default of 1.1, which keeps the model from copying numbers, dates and names exactly. You do not need to download again: add `--repeat-penalty 1.0`, or run `gguf-set-metadata <file> general.sampling.penalty_repeat 1.0`. The weights and the measurements below have not changed. [What we measured](https://github.com/tolgaeskii/bilge/blob/main/articles/06-tekrar-cezasi/README_en.md).
+
+27 quantization types from IQ1_S to Q8_0, plus the BF16 conversion. What these files provide:
+
+1. **Correct Turkish pre-tokenizer (`tokenizer.ggml.pre = bilge`).** In our scan, 9 of 29 Bilge-9B GGUF repositories did not use Bilge's rule; 7 of them (`llama-bpe`, `dbrx`, `qwen35`) use one that splits Turkish apostrophe suffixes (`Ankara'da` → `Ankara | 'd | a`). With the same weights, the Llama 3 rule costs **3.8%** more bits per character on Turkish text and the Qwen 3.5 rule **14.5%**. Details: [article](https://github.com/tolgaeskii/bilge).
+2. **Turkish importance matrix.** Calibrated on TÜBİTAK's own Turkish data (BILGE-Synthetic-Web, Apache 2.0). At Q4_K_M it reduces divergence from BF16 by **28.5%** compared with the same quant without an importance matrix.
 3. **Every quant measured.** KL divergence and top-token agreement against BF16 on Turkish text that was not used for calibration (BILGE-Wiki-Tr-Plus, CC-BY 4.0).
+
+## Ollama and LM Studio
+
+The regular files need a llama.cpp build that knows the `bilge` pre-tokenizer. Ollama 0.40.22 and LM Studio 0.4.30 do not have it yet and refuse to open them. For these apps use the files with **`compat`** in the name: `compat-IQ4_XS`, `compat-Q4_K_M`, `compat-Q5_K_M`, `compat-Q8_0`. The weights are the same; only 0.024% of the tokens in Turkish text differ from the official split. **In LM Studio, also set Repeat Penalty to 1.0**: the app uses its own default instead of the value in the file. [How it works](https://github.com/tolgaeskii/bilge/blob/main/articles/07-ollama-lm-studio/README_en.md).
 
 ## Which file should I use?
 
-| VRAM / RAM | Recommended | Size | Same top token as BF16 |
+| VRAM | Recommended | Size | Same top token as BF16 |
 |---|---|---:|---:|
-| 4 GB | IQ2_M (see limits below) | 3.31 GB | 78.3% |
-| 6 GB | IQ3_M or Q3_K_M | 4.25 / 4.51 GB | 88.6% / 89.2% |
+| 4 GB (small context) | Q2_K_S (see limits below) | 3.35 GB | 80.3% |
+| 6 GB | IQ3_S or Q3_K_M | 4.14 / 4.51 GB | 88.6% / 89.2% |
 | 8 GB | **IQ4_XS** | 5.00 GB | 91.7% |
 | 8-10 GB | **Q4_K_M** | 5.53 GB | 92.3% |
 | 12 GB | **Q5_K_M** | 6.44 GB | 93.5% |
 | 16 GB+ | Q6_K or **Q8_0** | 7.42 / 9.60 GB | 93.9% / 97.3% |
-| 24 GB | BF16 (reference, or for making your own quants) | 16.8 GB | 100% |
+| 24 GB | BF16 (reference, or for making your own quants) | 18.1 GB | 100% |
 
-Sizes include the weights only; add memory for context (roughly 1 GB per 8k tokens at this size).
+Sizes include the weights only; add memory for context (roughly 1.2 GB per 8k tokens at this size, plus compute buffers).
 
 ## Full measurement table
 
@@ -96,25 +104,25 @@ If your device can fit IQ3_M (4.25 GB), the quality jump from IQ2 is large (88.6
 
 ## This is a base model
 
-Bilge-9B-base is not a chat model. It continues text; it does not follow instructions or stop by itself in a chat. Use it for text completion, for few-shot prompts, or as the base for your own fine-tune. A chat-style prompt helps:
+Bilge-9B-base is not a chat model. It continues text; it does not follow instructions or stop by itself in a chat. Use it for text completion, for few-shot prompts, or as the base for your own fine-tune. You can try a chat-style prompt. In raw completion the start token `<|im_start|>` is added automatically, so leave out the first one:
 
 ```
-<|im_start|>user
+user
 Merhaba, kendini tanıtır mısın?<|im_end|>
 <|im_start|>assistant
 ```
 
-Recommended sampling (from the base model's `generation_config.json`): temperature 0.6, top_p 0.9, repeat penalty 1.1. For chat fine-tunes a repeat penalty of 1.0 is often better.
+Recommended sampling: temperature 0.6 and top_p 0.9 (from the base model's `generation_config.json`) with a **repetition penalty of 1.0**. The official file sets 1.1; we changed the default in these files on purpose. The issue was first reported by AlperKTS in [discussion #9](https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/9) of the base model.
 
 ## Running
 
 Requires a llama.cpp build that includes Bilge pre-tokenizer support ([PR #34408](https://github.com/ggml-org/llama.cpp/pull/34408), December 11, 2026). The official Docker image `ghcr.io/ggml-org/llama.cpp:server-cuda` from build b13209 (December 12) includes it; Windows binary b13171 does not.
 
 ```bash
-llama-server -m Pinn-Bilge-9B-Q4_K_M.gguf -c 8192 -ngl 99 --temp 0.6 --top-p 0.9 --repeat-penalty 1.1
+llama-server -m Pinn-Bilge-9B-Q4_K_M.gguf -c 8192 -ngl 99 --temp 0.6 --top-p 0.9 --repeat-penalty 1.0
 ```
 
-Ollama and LM Studio: not yet verified with the `bilge` pre-tokenizer. Older builds will refuse to load these files rather than silently using a wrong rule.
+Ollama 0.40.22 and LM Studio 0.4.30 cannot load the regular files; use the `compat` files there (see above).
 
 ## How these files were made
 
@@ -134,9 +142,12 @@ The model and these derivatives are licensed under the **TÜBİTAK Bilge Communi
 
 TÜBİTAK BİLGEM'in Bilge-9B-base modelinin 27 küçültülmüş sürümü (IQ1_S'den Q8_0'a) ve BF16 dönüşümü. Farkları:
 
+- **Tekrar cezası 1.0 (14 Aralık 2026 güncellemesi):** Bu tarihten önce indirilen dosyalarda varsayılan 1.1'di ve model sayıları, tarihleri, adları aynen yazamıyordu. Yeniden indirmeniz gerekmez; `--repeat-penalty 1.0` ekleyin. [Ayrıntı](https://github.com/tolgaeskii/bilge/blob/main/articles/06-tekrar-cezasi/README.md).
 - **Doğru Türkçe kelime bölme kuralı:** Topluluk dosyalarının bir kısmı "Ankara'da" gibi kesmeli kelimeleri yanlış bölüyor; aynı ağırlıklarla bu, Türkçe metinde %3,8 ile %14,5 arası kayıp demek.
-- **Türkçe metinle ayarlı küçültme:** Q4_K_M'de asıl modelden sapma %29 daha az.
+- **Türkçe metinle ayarlı küçültme:** Q4_K_M'de asıl modelden sapma %28,5 daha az.
 - **Her sürüm ölçüldü:** Tablo yukarıda.
+
+**Ollama ve LM Studio:** Adında `compat` geçen dosyaları kullanın; normal dosyalar bu programların şu anki sürümlerinde açılmıyor. LM Studio'da ayrıca **Repeat Penalty** değerini 1.0 yapın.
 
 **Hangisini seçmeliyim?**
 - 8 GB kart: IQ4_XS

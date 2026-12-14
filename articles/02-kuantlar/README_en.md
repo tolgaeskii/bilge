@@ -2,7 +2,7 @@
 
 *Tolga Eski · December 2026 · [Türkçe](README.md)*
 
-> **Finding:** We quantized Bilge-9B at 27 levels from IQ1_S to Q8_0 and compared each with the full model. A Turkish importance matrix cuts divergence from the full model by 29% at the same size.
+> **Finding:** We quantized Bilge-9B at 27 levels from IQ1_S to Q8_0 and compared each with the full model. A Turkish importance matrix cuts divergence from the full model by 28.5% at the same size.
 > **Number:** Q4_K_M (5.5 GB) picks the same next token as the full model 92.3% of the time; IQ1_S (2.3 GB) only 59.4%.
 > **Limit:** Measured on one text type (Wikipedia) and on the base model.
 
@@ -57,9 +57,9 @@ Quantization stores a model's weights with fewer bits. The file shrinks, fits on
 
 ## Observations
 
-**Quality breaks around 4 bits.** Q4 and above stay close to the full model (KLD below 0.02). At 3 bits the loss becomes visible; below 2 bits it grows quickly.
+**Quality breaks around 4 bits.** Q4 and above stay close to the full model: except for Q4_0 (0.027), every type has a KLD below 0.02. At 3 bits the loss becomes visible; below 2 bits it grows quickly.
 
-**At the same size, "IQ" types are usually better.** IQ4_XS (5.00 GB) is clearly better than the larger Q4_0 (5.25 GB), and IQ3_XS (3.95 GB) beats Q3_K_S (4.12 GB). These types benefit most from the importance matrix.
+**Some "IQ" types are both smaller and better.** IQ4_XS (5.00 GB) is clearly better than the larger Q4_0 (5.25 GB), and IQ3_XS (3.95 GB) beats Q3_K_S (4.12 GB). This is not a general rule: around 3.3 GB, Q2_K_S (80.3%) beats IQ2_M (78.3%).
 
 **The Turkish importance matrix helps.** We made the same Q4_K_M with and without it:
 
@@ -73,7 +73,7 @@ Quantization stores a model's weights with fewer bits. The file shrinks, fits on
 | Turkish importance matrix | 0.0152 | 92.3% | 11.42 |
 | No importance matrix | 0.0213 | 91.1% | 11.46 |
 
-The Turkish matrix reduces divergence from the full model by **29%** at the same file size.
+The Turkish matrix reduces divergence from the full model by **28.5%** at the same file size.
 
 ## IQ1 and IQ2: an honest assessment
 

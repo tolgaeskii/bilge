@@ -1,6 +1,7 @@
 """Audit the headers of Bilge-9B GGUF repositories: no weights are downloaded, chat templates are never executed.
 
-    python header_audit.py ../data/pre_scan.json header_audit.json
+    python pre_scan.py scan.json            # builds the repository list (names stay on your machine)
+    python header_audit.py scan.json header_audit.json
 
 Reads one file per repository over HTTP Range and writes totals only (no repository names).
 """

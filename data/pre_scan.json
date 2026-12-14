@@ -1,234 +1,158 @@
-[
- {
-  "repo": "risorc/risorc-Bilge-9B-GGUF-stock",
-  "indirme": 3537,
-  "pre": "llama-bpe",
-  "sablon": false,
-  "sha": "751efc0fa894",
-  "dosya": "risorc-Bilge-9B-Q4_K_M.gguf"
- },
- {
-  "repo": "risorc/risorc-Bilge-9B-GGUF",
-  "indirme": 3108,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "f9393209df52",
-  "dosya": "risorc-Bilge-9B-Q4_K_M.gguf"
- },
- {
-  "repo": "merterbak/Kivilcim-Bilge-9B-Instruct-TR-GGUF",
-  "indirme": 2211,
-  "pre": "llama-bpe",
-  "sablon": true,
-  "sha": "644ca0214b4e",
-  "dosya": "Kivilcim-Bilge-9B-Instruct-TR-Q4_K_M.gguf"
- },
- {
-  "repo": "Yimila/yimila-Bilge-9B-Base-GGUF",
-  "indirme": 1752,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "ad600ed6f2fe",
-  "dosya": "yimila-Bilge-9B-Base-Q4_K_M.gguf"
- },
- {
-  "repo": "UlkuTuncerKucuktas/Bilge-9B-base-GGUF",
-  "indirme": 1444,
-  "pre": "dbrx",
-  "sablon": false,
-  "sha": "d18f59e25256",
-  "dosya": "Bilge-9B-base-Q4_K_M.gguf"
- },
- {
-  "repo": "rabitrabi/rabitrabi-Bilge-9B-GGUF",
-  "indirme": 1314,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "f174d7756865",
-  "dosya": "rabitrabi-Bilge-9B-Q4_K_M.gguf"
- },
- {
-  "repo": "AlperKTS/KTS-Bilge-9B-Sohbet-GGUF",
-  "indirme": 1016,
-  "pre": "llama-bpe",
-  "sablon": true,
-  "sha": "d018778a8091",
-  "dosya": "KTS-Bilge-9B-Sohbet-Q4_K_M.gguf"
- },
- {
-  "repo": "OrkhonAI/Orkhon-Bilge-9B-base-GGUF",
-  "indirme": 971,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "1d401ad369f8",
-  "dosya": "Orkhon-Bilge-9B-base-Q4_K_M.gguf"
- },
- {
-  "repo": "BEG19/BEG19-Bilge-9B-Base-GGUF",
-  "indirme": 967,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "834f34f1b8fa",
-  "dosya": "BEG19-Bilge-9B-Base-Q4_K_M.gguf"
- },
- {
-  "repo": "kmyildiz/Yultuz-Bilge-9B-base-GGUF",
-  "indirme": 921,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "d01a920dfcf6",
-  "dosya": "Yultuz-Bilge-9B-base-Q4_K_M.gguf"
- },
- {
-  "repo": "salihyesil59/Kagan-Bilge-9B-GGUF",
-  "indirme": 797,
-  "pre": "bilge",
-  "sablon": true,
-  "sha": "2e71712ebcd2",
-  "dosya": "Kagan-Bilge-9B-Q4_K_M.gguf"
- },
- {
-  "repo": "aydndglr/aydn-Bilge-9B-Instruct-TR-GGUF",
-  "indirme": 645,
-  "pre": "qwen35",
-  "sablon": true,
-  "sha": "c129bc93c98f",
-  "dosya": "aydn-Bilge-9B-Instruct-TR-Q4_K_M.gguf"
- },
- {
-  "repo": "Mustafa5645344/Caliskan-Bilge-9B-TR-GGUF",
-  "indirme": 476,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "008cc59d1485",
-  "dosya": "Caliskan-Bilge-9B-TR-Q4_K_M.gguf"
- },
- {
-  "repo": "semihbceylan/SBC-Bilge-9B-GGUF",
-  "indirme": 418,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "381d58459272",
-  "dosya": "SBC-Bilge-9B-Q4_K_M.gguf"
- },
- {
-  "repo": "mergisi/mergisi-Bilge-9B-GGUF",
-  "indirme": 221,
-  "pre": "ufakzeka",
-  "sablon": false,
-  "sha": "51cf7723e5d8",
-  "dosya": "mergisi-Bilge-9B-Q3_K_S.gguf"
- },
- {
-  "repo": "emreseyhan/es-Bilge-9B-Base-GGUF",
-  "indirme": 201,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "d78c20515fae",
-  "dosya": "es-Bilge-9B-Base-Q4_K_M.gguf"
- },
- {
-  "repo": "aybarsayan/Aybars-Bilge-9B-Base-GGUF",
-  "indirme": 140,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "780a02e5de65",
-  "dosya": "Aybars-Bilge-9B-Base-Q4_K_M.gguf"
- },
- {
-  "repo": "kaiwen-technologies/Kaiwen-Bilge-9B-base-GGUF",
-  "indirme": 66,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "90499117cd38",
-  "dosya": "Kaiwen-Bilge-9B-base-Q4_K_M-IMAT-TR.gguf"
- },
- {
-  "repo": "AKYWorks/AKYWorks-Bilge-9B-Base-GGUF",
-  "indirme": 57,
-  "pre": "llama-bpe",
-  "sablon": true,
-  "sha": "8ebf78f5033c",
-  "dosya": "AKYWorks-Bilge-9B-Base-Q4_K_M.gguf"
- },
- {
-  "repo": "xceptn/xceptn-Bilge-9B-base-GGUF",
-  "indirme": 40,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "c62213703d4a",
-  "dosya": "xceptn-Bilge-9B-base-Q4_K_M.gguf"
- },
- {
-  "repo": "tekneenes/RaceOfTech-Bilge-9B-Instruct-v1-GGUF",
-  "indirme": 4,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "cdf52b5abde5",
-  "dosya": "RaceOfTech-Bilge-9B-Instruct-v1-Q4_K_M.gguf"
- },
- {
-  "repo": "tekneenes/CyberSec-Bilge-9B-v1-GGUF",
-  "indirme": 0,
-  "pre": "bilge",
-  "sablon": true,
-  "sha": "dd720cb56047",
-  "dosya": "CyberSec-Bilge-9B-v1-Q4_K_M.gguf"
- },
- {
-  "repo": "Serafettin/Sero-Bilge-9B-Sohbet",
-  "indirme": 0,
-  "pre": "bilge",
-  "sablon": true,
-  "sha": "72430e83524a",
-  "dosya": "gguf/Sero-Bilge-9B-Sohbet-Q4_K_M.gguf"
- },
- {
-  "repo": "bugraakdemir/kompakt-Bilge-9B-GGUF",
-  "indirme": 0,
-  "pre": "llama-bpe",
-  "sablon": false,
-  "sha": "f5c696300402",
-  "dosya": "kompakt-Bilge-9B-Q4_K_M.gguf"
- },
- {
-  "repo": "karabunar/karabunar-Bilge-9B-GGUF",
-  "indirme": 0,
-  "pre": "bilge",
-  "sablon": false,
-  "sha": "613f85407a79",
-  "dosya": "karabunar-Bilge-9B-Q4_K_M.gguf"
- },
- {
-  "repo": "semihbceylan/SBC-Bilge-9B-Instruct-GGUF",
-  "indirme": 0,
-  "pre": "bilge",
-  "sablon": true,
-  "sha": "779b7dd86ffb",
-  "dosya": "SBC-Bilge-9B-Instruct-Q4_K_M.gguf"
- },
- {
-  "repo": "xymoxy/Moxy-Bilge-9B-Base-TR-GGUF",
-  "indirme": 0,
-  "pre": "zonos3",
-  "sablon": false,
-  "sha": "7185b220503c",
-  "dosya": "Moxy-Bilge-9B-Base-TR-6G-uyumlu.gguf"
- },
- {
-  "repo": "tekneenes/Agent-Bilge-9B-v1-GGUF",
-  "indirme": 0,
-  "pre": "bilge",
-  "sablon": true,
-  "sha": "d88cac8266aa",
-  "dosya": "Agent-Bilge-9B-v1-Q4_K_M.gguf"
- },
- {
-  "repo": "DenizDius/Bilge-9B-Talimat-GGUF",
-  "indirme": 0,
-  "pre": "bilge",
-  "sablon": true,
-  "sha": "d5b1c7e1b776",
-  "dosya": "Bilge-9B-Talimat-Q4_K_M.gguf"
+{
+ "note": "Repository names are not included. December 12, 2026.",
+ "repos": [
+  {
+   "id": "repo-01",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-02",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-03",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-04",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-05",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-06",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-07",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-08",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-09",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-10",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-11",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-12",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-13",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-14",
+   "pre": "bilge",
+   "chat_template": false
+  },
+  {
+   "id": "repo-15",
+   "pre": "bilge",
+   "chat_template": true
+  },
+  {
+   "id": "repo-16",
+   "pre": "bilge",
+   "chat_template": true
+  },
+  {
+   "id": "repo-17",
+   "pre": "bilge",
+   "chat_template": true
+  },
+  {
+   "id": "repo-18",
+   "pre": "bilge",
+   "chat_template": true
+  },
+  {
+   "id": "repo-19",
+   "pre": "bilge",
+   "chat_template": true
+  },
+  {
+   "id": "repo-20",
+   "pre": "bilge",
+   "chat_template": true
+  },
+  {
+   "id": "repo-21",
+   "pre": "dbrx",
+   "chat_template": false
+  },
+  {
+   "id": "repo-22",
+   "pre": "llama-bpe",
+   "chat_template": false
+  },
+  {
+   "id": "repo-23",
+   "pre": "llama-bpe",
+   "chat_template": false
+  },
+  {
+   "id": "repo-24",
+   "pre": "llama-bpe",
+   "chat_template": true
+  },
+  {
+   "id": "repo-25",
+   "pre": "llama-bpe",
+   "chat_template": true
+  },
+  {
+   "id": "repo-26",
+   "pre": "llama-bpe",
+   "chat_template": true
+  },
+  {
+   "id": "repo-27",
+   "pre": "qwen35",
+   "chat_template": true
+  },
+  {
+   "id": "repo-28",
+   "pre": "ufakzeka",
+   "chat_template": false
+  },
+  {
+   "id": "repo-29",
+   "pre": "zonos3",
+   "chat_template": false
+  }
+ ],
+ "downloads_by_rule": {
+  "llama-bpe": 6821,
+  "bilge": 11175,
+  "dbrx": 1444,
+  "qwen35": 645,
+  "ufakzeka": 221,
+  "zonos3": 0
  }
-]
+}

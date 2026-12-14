@@ -8,7 +8,7 @@
 
 A GGUF file holds more than weights. The vocabulary, pre-tokenizer rule, chat template, stop token and license sit at the start of the file. If one of them is wrong, the model still loads and writes text, and users tend to blame the model.
 
-On December 13, 2026 we read the headers of 29 Bilge-9B GGUF repositories on Hugging Face without downloading weights. Results are aggregated and no repository is named.
+On December 13, 2026 we read the headers of 29 Bilge-9B GGUF repositories on Hugging Face without downloading weights. Results are aggregated and this post names no repository.
 
 ## Results
 
@@ -29,9 +29,9 @@ On December 13, 2026 we read the headers of 29 Bilge-9B GGUF repositories on Hug
 
 ## What this means
 
-**The vocabulary was not altered.** Remapping a special token to other text is a change that can hide at file level. The hash of all 144,000 entries is the same in 29 repositories.
+**All repositories carry the same vocabulary.** Remapping a special token to other text is a change that can hide at file level. The hash of all 144,000 entries is the same in 29 repositories.
 
-**The wrong rule is more common in chat versions.** It appears in 4 of the 10 repositories with a chat template and 5 of the 19 without one. We measured its cost in the [first post](../01-kesme-ekleri/README_en.md). On December 13 these 9 repositories accounted for 36% of 41,360 downloads.
+**A different rule appears in both chat versions and base files.** It is in 4 of the 10 repositories with a chat template and 5 of the 19 without one; the sample is small, so we draw no conclusion from the gap. We measured its cost in the [first post](../01-kesme-ekleri/README_en.md). On December 13 these 9 repositories accounted for 36% of 41,360 downloads.
 
 **The start token can be added twice.** Bilge's start token is `<|im_start|>`, which is also the first token of a ChatML template. In 7 of the 8 repositories that use ChatML, the "add start token automatically" setting is on. If the application does not remove the duplicate, the text begins with two `<|im_start|>` tokens. Whether that happens depends on the application, and we did not measure the effect.
 
@@ -46,6 +46,7 @@ On December 13, 2026 we read the headers of 29 Bilge-9B GGUF repositories on Hug
 3. If the template begins with `<|im_start|>`, check the automatic start token setting.
 4. Add a SHA256 list.
 5. Write the license into the GGUF field too.
+6. Check the default repetition penalty (`general.sampling.penalty_repeat`); for Bilge it should be 1.0. [Post 6](../06-tekrar-cezasi/README_en.md) explains why.
 
 ## Method
 

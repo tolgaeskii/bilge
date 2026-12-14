@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-14",
+ "repositories": {
+  "only in rope_parameters": 37,
+  "no config.json or no access": 24,
+  "top-level rope_theta present": 11,
+  "other architecture": 1
+ },
+ "downloads": {
+  "only in rope_parameters": 4582,
+  "top-level rope_theta present": 602
+ }
+}

@@ -5,7 +5,8 @@
 Requires the gguf package from a llama.cpp checkout that includes Bilge support (PR #34408):
     pip install <llama.cpp>/gguf-py
 The output file needs a llama.cpp build with Bilge support to load.
-Writes a new file; the input is never modified. Verifies the architecture is qwen3 or llama before writing.
+Writes a new file of the same size; the input is never modified. Checks that the file looks like Bilge (architecture and
+144,000-entry vocabulary) and compares every tensor after writing.
 """
 import sys
 from pathlib import Path
@@ -21,9 +22,18 @@ def main(src, dst):
     arch = r.fields["general.architecture"].contents()
     if arch not in ("qwen3", "llama"):
         sys.exit(f"unexpected architecture {arch!r}; this script is for Bilge models")
+    n = len(r.fields["tokenizer.ggml.tokens"].data) if "tokenizer.ggml.tokens" in r.fields else 0
+    if n != 144000:
+        sys.exit(f"vocabulary has {n} entries, Bilge has 144000; not touching this file")
     old = r.fields["tokenizer.ggml.pre"].contents() if "tokenizer.ggml.pre" in r.fields else None
     print(f"tokenizer.ggml.pre: {old!r} -> 'bilge'")
-    w = gguf.GGUFWriter(dst, arch=arch, endianess=r.endianess)
+    if old == "bilge":
+        sys.exit("already correct; nothing to do")
+    tmp = dst.with_name(dst.name + ".partial")
+    w = gguf.GGUFWriter(tmp, arch=arch, endianess=r.endianess)
+    w.data_alignment = r.alignment
+    if old is None:
+        w.add_tokenizer_pre("bilge")
     for f in r.fields.values():
         if f.name == "general.architecture" or f.name.startswith("GGUF."):
             continue
@@ -40,6 +50,12 @@ def main(src, dst):
     for t in r.tensors:
         w.write_tensor_data(t.data)
     w.close()
+    new = gguf.GGUFReader(tmp)
+    same = len(new.tensors) == len(r.tensors) and all(a.name == b.name and a.data.tobytes() == b.data.tobytes() for a, b in zip(r.tensors, new.tensors))
+    if not same or new.fields["tokenizer.ggml.pre"].contents() != "bilge":
+        sys.exit(f"verification failed; partial file left at {tmp}")
+    del new
+    tmp.rename(dst)
     print("written:", dst)
 
 

@@ -2,7 +2,7 @@
 
 *Tolga Eski · Aralık 2026 · [English](README_en.md)*
 
-> **Bulgu:** Bilge-9B'yi IQ1_S'den Q8_0'a 27 seviyede küçülttük ve her birini asıl modelle karşılaştırdık. Türkçe metinle ayarlanmış küçültme, aynı boyutta asıl modelden sapmayı %29 azaltıyor.
+> **Bulgu:** Bilge-9B'yi IQ1_S'den Q8_0'a 27 seviyede küçülttük ve her birini asıl modelle karşılaştırdık. Türkçe metinle ayarlanmış küçültme, aynı boyutta asıl modelden sapmayı %28,5 azaltıyor.
 > **Sayı:** Q4_K_M (5,5 GB) asıl modelle aynı sonraki kelimeyi %92,3 oranında seçiyor; IQ1_S (2,3 GB) yalnız %59,4.
 > **Sınır:** Ölçüm tek bir metin türünde (Vikipedi) ve ham modelde yapıldı.
 
@@ -57,9 +57,9 @@ Bir modeli küçültmek (kuantizasyon), ağırlıklardaki sayıları daha az bit
 
 ## Gözlemler
 
-**Kalite 4 bit civarında kırılıyor.** Q4 ve üstündeki sürümler asıl modelden pek ayrılmıyor (KLD 0,02'nin altında). 3 bitte kayıp belirginleşiyor, 2 bitin altında hızla büyüyor.
+**Kalite 4 bit civarında kırılıyor.** Q4 ve üstündeki sürümler asıl modelden pek ayrılmıyor: Q4_0 dışında (0,027) hepsinde KLD 0,02'nin altında. 3 bitte kayıp belirginleşiyor, 2 bitin altında hızla büyüyor.
 
-**Aynı boyutta "IQ" sürümleri genelde daha iyi.** IQ4_XS (5,00 GB), daha büyük olan Q4_0'dan (5,25 GB) belirgin şekilde iyi. IQ3_XS (3,95 GB) ise Q3_K_S'den (4,12 GB) iyi. Bu sürümler Türkçe ayar verisinden en çok yararlanan türler.
+**Bazı "IQ" sürümleri daha küçük ve daha iyi.** IQ4_XS (5,00 GB), daha büyük olan Q4_0'dan (5,25 GB) belirgin şekilde iyi. IQ3_XS (3,95 GB) ise Q3_K_S'den (4,12 GB) iyi. Bu genel bir kural değil: 3,3 GB civarında Q2_K_S (%80,3), IQ2_M'den (%78,3) iyi.
 
 **Türkçe ayar işe yarıyor.** Aynı Q4_K_M'yi Türkçe ayarlı ve ayarsız ürettik:
 
@@ -73,7 +73,7 @@ Bir modeli küçültmek (kuantizasyon), ağırlıklardaki sayıları daha az bit
   <img alt="Türkçe ayarlı ve ayarsız Q4_K_M sapması" src="../img/02-imatrix-light.png">
 </picture>
 
-Türkçe ayar, asıl modelden sapmayı **%29** azaltıyor; dosya boyutu aynı.
+Türkçe ayar, asıl modelden sapmayı **%28,5** azaltıyor; dosya boyutu aynı.
 
 ## IQ1 ve IQ2: dürüst bir değerlendirme
 

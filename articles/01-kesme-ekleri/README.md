@@ -2,8 +2,8 @@
 
 *Tolga Eski · Aralık 2026 · [English](README_en.md)*
 
-> **Bulgu:** Bilge-9B'nin topluluk GGUF dosyalarının 9'u Türkçe kesme eklerini yanlış bölen bir kural kullanıyor.
-> **Sayı:** Aynı ağırlıklarla bu, Türkçe metinde karakter başına %3,8 ile %14,5 arası daha kötü tahmin demek.
+> **Bulgu:** 29 topluluk GGUF reposunun 9'u Bilge'nin kendi kelime bölme kuralını kullanmıyor; bunların 7'sindeki kural Türkçe kesme eklerini bölüyor.
+> **Sayı:** Aynı ağırlıklarla bu 7 repodaki kurallar, Türkçe metinde karakter başına %3,8 ile %14,5 arası daha kötü tahmin demek.
 > **Sınır:** Ölçüm Vikipedi metninde; sohbet kalitesine etkisi doğrudan ölçülmedi.
 
 TÜBİTAK BİLGEM'in Bilge modeli, Türkçeyi kendine özgü bir kurala göre parçalara ayırıyor. Bu kural, "Ankara'da" ya da "İstanbul'dan" gibi kesme işaretli kelimelerdeki eki tek bir parça olarak tutuyor. Bilge yayınlandıktan sonraki ilk gün Hugging Face'e yüklenen GGUF dosyalarının bir kısmı ise bu kuralın yerine İngilizce için yazılmış başka bir kural kullanıyor. Bu dosyalarda model, eğitildiği biçimden farklı bir metin görüyor ve Türkçeyi ölçülebilir şekilde daha kötü tahmin ediyor.
@@ -43,7 +43,7 @@ Bu bölüm İngilizcede "it's" ya da "we'd" gibi kısaltmaları doğru ayırır.
 
 ## Neden bu kadar dosya yanlış kuralı kullanıyor?
 
-GGUF dosyası, hangi kelime bölme kuralının kullanılacağını `tokenizer.ggml.pre` alanında bir adla saklar. llama.cpp'nin dönüştürme aracı, tanımadığı bir kuralla karşılaşınca hata verir. Bilge 11 Aralık'ta yayınlandığında llama.cpp Bilge'nin kuralını tanımıyordu. Destek aynı gün öğleden sonra eklendi ([PR #34408](https://github.com/ggml-org/llama.cpp/pull/34408)). O gün yayınlanan son Windows ikili sürümü (b13171) bu destekten önceye ait. Desteği içeren ilk resmi Docker imajı 12 Aralık tarihli b13209.
+GGUF dosyası, hangi kelime bölme kuralının kullanılacağını `tokenizer.ggml.pre` alanında bir adla saklar. llama.cpp'nin dönüştürme aracı, tanımadığı bir kuralla karşılaşınca hata verir. Bilge 11 Aralık'ta yayınlandığında llama.cpp Bilge'nin kuralını tanımıyordu. Destek aynı gün eklendi ([PR #34408](https://github.com/ggml-org/llama.cpp/pull/34408), semihbceylan; kuralı ilk öneren yimila). Aynı PR'da farkın yönü daha küçük bir metinde ölçülmüştü: Q4_K_M'de perplexity 12,65'ten 14,67'ye çıkıyordu. O gün yayınlanan son Windows ikili sürümü (b13171) bu destekten önceye ait. Desteği içeren ilk resmi Docker imajı 12 Aralık tarihli b13209.
 
 Dosyaları ilk saatlerde hazırlayanlar dönüştürme aracını çalıştırabilmek için kuralı bilinen bir adla değiştirdi. En sık seçilen ad `llama-bpe` (Llama 3 kuralı) oldu. Bazı dosyalarda `dbrx` ve `qwen35` adları kullanılmış. `dbrx` kuralı Llama 3 kuralıyla Türkçe metinde birebir aynı sonucu veriyor.
 
@@ -60,7 +60,7 @@ Dosyaları ilk saatlerde hazırlayanlar dönüştürme aracını çalıştırabi
 | DBRX | `dbrx` | %1,22 | %32,1 | +%0,76 |
 | Qwen 3.5 | `qwen35` | %4,31 | %36,8 | +%4,97 |
 
-Farkın neredeyse tamamı kesme işaretinden sonra gelen eklerden kaynaklanıyor. En sık bozulan ekler: `'da`, `'de`, `'te`, `'dan`, `'den`, `'daki`, `'ta`, `'deki`, `'dir`, `'ten`. Qwen 3.5 kuralı ayrıca sayıları tek tek rakamlara ayırıyor: Bilge "1450"yi `145 | 0` olarak, Qwen 3.5 kuralı `1 | 4 | 5 | 0` olarak bölüyor.
+Llama 3 ve DBRX kurallarında farklı bölünen kelimelerin %99'u kesme işaretli; Qwen 3.5'te bu pay %32. En sık bozulan ekler: `'da`, `'de`, `'te`, `'dan`, `'den`, `'daki`, `'ta`, `'deki`, `'dir`, `'ten`. Qwen 3.5 kuralı ayrıca sayıları tek tek rakamlara ayırıyor: Bilge "1450"yi `145 | 0` olarak, Qwen 3.5 kuralı `1 | 4 | 5 | 0` olarak bölüyor.
 
 | Cümle | Bilge kuralı | Llama 3 kuralı |
 |---|---|---|
@@ -73,7 +73,7 @@ Farkın neredeyse tamamı kesme işaretinden sonra gelen eklerden kaynaklanıyor
 
 **Yöntem.** Aynı Q8_0 dosyasının üç kopyasını oluşturduk; ağırlıklar birebir aynı, yalnız `tokenizer.ggml.pre` alanı farklı (`bilge`, `llama-bpe`, `qwen35`). Her kopyayı llama.cpp `llama-perplexity` ile aynı Türkçe metinde çalıştırdık: Vikipedi setinden önceki ölçümle çakışmayan 400 bin karakter ve aynı metinden yalnız kesme işaretli cümlelerden oluşan 212 bin karakterlik bir alt küme.
 
-Farklı kurallar aynı metni farklı sayıda parçaya böldüğü için parça başına karmaşıklık (perplexity) doğrudan karşılaştırılamaz. Bu yüzden sonucu **karakter başına bit** olarak veriyoruz: toplam kayıp bölü karakter sayısı. Düşük olan daha iyi.
+Farklı kurallar aynı metni farklı sayıda parçaya böldüğü için parça başına karmaşıklık (perplexity) doğrudan karşılaştırılamaz. Bu yüzden sonucu **karakter başına bit** olarak veriyoruz: token sayısı × log2(perplexity) ÷ karakter sayısı. `llama-perplexity` her 512 parçalık pencerenin ikinci yarısını puanladığı için bu bir tahmindir. Düşük olan daha iyi.
 
 | Kural | Genel metin (bit/karakter) | Fark | Kesmeli cümleler (bit/karakter) | Fark |
 |---|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ Farklı kurallar aynı metni farklı sayıda parçaya böldüğü için parça b
 
 Yanlış kural yalnız metni farklı bölmekle kalmıyor, modelin Türkçeyi tahmin etme başarısını da düşürüyor. Kayıp, kesme işaretli cümlelerde daha belirgin. Qwen 3.5 kuralındaki büyük kayıpta sayıların tek tek rakamlara bölünmesinin de payı var.
 
-Karşılaştırma için: Aynı metinde Bilge-9B'yi Q8_0'dan Q4_K_M'ye küçültmek kaybı karakter başına yalnız yaklaşık %0,6 artırıyor. Yani yanlış kural kullanmanın maliyeti, modeli yarı boyutuna küçültmenin maliyetinden altı kat büyük.
+Karşılaştırma için: Aynı metinde Bilge-9B'yi Q8_0'dan Q4_K_M'ye küçültmek kaybı karakter başına yalnız yaklaşık %0,6 artırıyor. Yani Llama 3 kuralının maliyeti, modeli Q8_0'dan Q4_K_M'ye (boyutun %58'i) küçültmenin yaklaşık altı katı.
 
 ## Hugging Face'teki dosyaların durumu
 
@@ -107,7 +107,7 @@ Karşılaştırma için: Aynı metinde Bilge-9B'yi Q8_0'dan Q4_K_M'ye küçültm
   <img alt="Bilge-9B GGUF repolarının kural ve indirme dağılımı" src="../img/01-repolar-light.png">
 </picture>
 
-Repoların tam listesi ve hangi dosyanın okunduğu `data/pre_scan.json` dosyasında.
+Kural başına repo ve indirme sayıları `data/pre_scan.json` dosyasında. Repo adı vermiyoruz.
 
 ## Ne yapmalı?
 
@@ -115,7 +115,7 @@ Repoların tam listesi ve hangi dosyanın okunduğu `data/pre_scan.json` dosyas�
 
 **Dosya hazırlayanlar için.** llama.cpp'nin güncel ana dalı Bilge'nin kuralını tanıyor. Dönüştürmeyi bu dalla yeniden yapmak yeterli. Dosyayı yeniden hazırlamadan düzeltmek isteyenler için yalnız bu alanı değiştiren küçük bir betik paylaşıyoruz (`scripts/fix_pre.py`); ağırlıklara dokunmaz.
 
-**Eğitim yapanlar için.** Sohbet ya da talimat eğitimi Hugging Face `transformers` ile yapıldıysa model eğitim sırasında Bilge'nin doğru kuralını görmüştür. Sorun yalnız GGUF dosyasında ortaya çıkar: eğitim doğru kuralla, kullanım yanlış kuralla yapılır. Bu yüzden düzeltme yeniden eğitim istemez; yalnız GGUF dosyasındaki alanın değişmesi yeter.
+**Eğitim yapanlar için.** Sohbet ya da talimat eğitimi Hugging Face `transformers` ile ve özgün `tokenizer.json` değiştirilmeden yapıldıysa model eğitim sırasında Bilge'nin doğru kuralını görmüştür. Sorun yalnız GGUF dosyasında ortaya çıkar: eğitim doğru kuralla, kullanım yanlış kuralla yapılır. Bu yüzden düzeltme yeniden eğitim istemez; yalnız GGUF dosyasındaki alanın değişmesi yeter.
 
 ## Sınırlar
 

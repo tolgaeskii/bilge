@@ -2,8 +2,8 @@
 
 *Tolga Eski · December 2026 · [Türkçe](README.md)*
 
-> **Finding:** 9 of 29 community GGUF files of Bilge-9B use a pre-tokenizer rule that splits Turkish apostrophe suffixes incorrectly.
-> **Number:** With the same weights, this means 3.8% to 14.5% worse prediction per character on Turkish text.
+> **Finding:** 9 of 29 community GGUF repositories of Bilge-9B do not use Bilge's own pre-tokenizer rule; in 7 of them the rule splits Turkish apostrophe suffixes.
+> **Number:** With the same weights, the rules in those 7 repositories mean 3.8% to 14.5% worse prediction per character on Turkish text.
 > **Limit:** Measured on Wikipedia text; the effect on chat quality was not measured directly.
 
 TÜBİTAK BİLGEM's Bilge model splits Turkish text with its own pre-tokenizer rule. That rule keeps the suffix of an apostrophe word, such as "Ankara'da" ("in Ankara") or "İstanbul'dan" ("from Istanbul"), together as one piece. Some of the GGUF files uploaded to Hugging Face in the first day after Bilge's release replace that rule with one written for English. In those files the model sees text split differently from how it was trained, and it predicts Turkish measurably worse.
@@ -43,7 +43,7 @@ That branch correctly separates English contractions like "it's" or "we'd". In T
 
 ## Why so many files use the wrong rule
 
-A GGUF file stores the pre-tokenizer rule by name in the `tokenizer.ggml.pre` field. llama.cpp's conversion script stops with an error when it meets a tokenizer it does not recognize. When Bilge was released on December 11, llama.cpp did not know Bilge's rule. Support was added the same afternoon ([PR #34408](https://github.com/ggml-org/llama.cpp/pull/34408)). The last Windows binary release that day (b13171) predates it; the first official Docker image with support is b13209 from December 12.
+A GGUF file stores the pre-tokenizer rule by name in the `tokenizer.ggml.pre` field. llama.cpp's conversion script stops with an error when it meets a tokenizer it does not recognize. When Bilge was released on December 11, llama.cpp did not know Bilge's rule. Support was added the same day ([PR #34408](https://github.com/ggml-org/llama.cpp/pull/34408) by semihbceylan; yimila proposed the rule first). That PR had already measured the direction of the effect on a smaller text: perplexity of a Q4_K_M rose from 12.65 to 14.67. The last Windows binary release that day (b13171) predates it; the first official Docker image with support is b13209 from December 12.
 
 People preparing files in the first hours replaced the rule with a known name so the conversion would run. The most common choice was `llama-bpe` (the Llama 3 rule). Some files use `dbrx` or `qwen35`. On Turkish text, `dbrx` gives exactly the same result as the Llama 3 rule.
 
@@ -60,7 +60,7 @@ People preparing files in the first hours replaced the rule with a known name so
 | DBRX | `dbrx` | 1.22% | 32.1% | +0.76% |
 | Qwen 3.5 | `qwen35` | 4.31% | 36.8% | +4.97% |
 
-Almost all of the difference comes from suffixes after an apostrophe. The most often broken are `'da`, `'de`, `'te`, `'dan`, `'den`, `'daki`, `'ta`, `'deki`, `'dir`, `'ten`. The Qwen 3.5 rule also splits numbers into single digits: Bilge splits "1450" as `145 | 0`, the Qwen 3.5 rule as `1 | 4 | 5 | 0`.
+With the Llama 3 and DBRX rules, 99% of the words that split differently contain an apostrophe; with Qwen 3.5 the share is 32%. The most often broken are `'da`, `'de`, `'te`, `'dan`, `'den`, `'daki`, `'ta`, `'deki`, `'dir`, `'ten`. The Qwen 3.5 rule also splits numbers into single digits: Bilge splits "1450" as `145 | 0`, the Qwen 3.5 rule as `1 | 4 | 5 | 0`.
 
 | Sentence | Bilge rule | Llama 3 rule |
 |---|---|---|
@@ -73,7 +73,7 @@ Almost all of the difference comes from suffixes after an apostrophe. The most o
 
 **Method.** We made three copies of the same Q8_0 file. The weights are identical; only `tokenizer.ggml.pre` differs (`bilge`, `llama-bpe`, `qwen35`). Each copy was run with llama.cpp `llama-perplexity` on the same Turkish text: 400k characters from the Wikipedia set that do not overlap the first measurement, plus a 212k-character subset made only of sentences containing apostrophe words.
 
-Because the rules split the same text into a different number of pieces, per-token perplexity is not directly comparable. We therefore report **bits per character**: total loss divided by number of characters. Lower is better.
+Because the rules split the same text into a different number of pieces, per-token perplexity is not directly comparable. We therefore report **bits per character**: tokens × log2(perplexity) ÷ characters. `llama-perplexity` scores the second half of each 512-token window, so this is an estimate. Lower is better.
 
 | Rule | General text (bits/char) | Change | Apostrophe sentences (bits/char) | Change |
 |---|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ Because the rules split the same text into a different number of pieces, per-tok
 
 The wrong rule does not only split text differently; it makes the model worse at predicting Turkish. The loss is larger in sentences with apostrophe words. Part of the Qwen 3.5 loss comes from splitting numbers into single digits.
 
-For comparison: on the same text, going from Q8_0 to Q4_K_M raises the loss per character by only about 0.6%. Using the wrong rule costs six times more than halving the model's size.
+For comparison: on the same text, going from Q8_0 to Q4_K_M raises the loss per character by only about 0.6%. The Llama 3 rule costs about six times as much as going from Q8_0 to Q4_K_M (58% of the size).
 
 ## State of the files on Hugging Face
 
@@ -107,7 +107,7 @@ As of December 12, 2026 we read the `tokenizer.ggml.pre` field of the 29 Bilge-9
   <img alt="Pre-tokenizer and download distribution of Bilge-9B GGUF repositories" src="../img/01-repolar-light.png">
 </picture>
 
-The full list and the file read from each repository is in `data/pre_scan.json`.
+Repository and download counts per rule are in `data/pre_scan.json`. We do not name repositories.
 
 ## What to do
 
@@ -115,7 +115,7 @@ The full list and the file read from each repository is in `data/pre_scan.json`.
 
 **People publishing files.** Current llama.cpp recognizes Bilge's rule; reconverting is enough. To fix a file without reconverting, `scripts/fix_pre.py` rewrites only that field and does not touch the weights.
 
-**People fine-tuning.** If the chat or instruction training was done with Hugging Face `transformers`, the model saw Bilge's correct rule during training. The problem appears only in the GGUF file, so the fix needs no retraining: only the field in the GGUF file has to change.
+**People fine-tuning.** If the chat or instruction training was done with Hugging Face `transformers` and the original `tokenizer.json`, the model saw Bilge's correct rule during training. The problem appears only in the GGUF file, so the fix needs no retraining: only the field in the GGUF file has to change.
 
 ## Limitations
 

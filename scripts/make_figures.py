@@ -96,20 +96,21 @@ def sekil_repolar(veri, cikti, tema):
     p = json.loads(Path(veri, "pre_scan.json").read_text(encoding="utf-8"))
     sira = ["bilge", "llama-bpe", "dbrx", "qwen35", "diğer"]
     ind = {k: 0 for k in sira}; say = {k: 0 for k in sira}
-    for r in p:
-        k = r["pre"] if r["pre"] in sira else "diğer"
-        ind[k] += r["indirme"]; say[k] += 1
+    for r in p["repos"]:
+        say[r["pre"] if r["pre"] in sira else "diğer"] += 1
+    for k, n in p["downloads_by_rule"].items():
+        ind[k if k in sira else "diğer"] += n
     fig, ax = plt.subplots(figsize=(8, 3.4), facecolor=t["bg"])
     eksen(ax, t, x=True, y=False)
     for i, k in enumerate(sira):
         renk = t["s1"] if k == "bilge" else t["s2"]
-        ax.barh(i, ind[k], height=0.55, color=renk, label=("Doğru kural" if k == "bilge" else "Yanlış kural") if k in ("bilge", "llama-bpe") else None)
+        ax.barh(i, ind[k], height=0.55, color=renk, label=("Doğru kural" if k == "bilge" else "Farklı kural") if k in ("bilge", "llama-bpe") else None)
         ax.text(ind[k] + 150, i, f"{ind[k]:,} indirme · {say[k]} repo".replace(",", "."), va="center", color=t["text"], fontsize=10)
     ax.set_yticks(range(len(sira))); ax.set_yticklabels(sira, color=t["text"], family="Consolas")
     ax.invert_yaxis(); ax.set_xlim(0, max(ind.values()) * 1.45)
     ax.set_xlabel("İndirme sayısı (12 Aralık 2026)", color=t["text2"])
     ax.legend(frameon=False, labelcolor=t["text"], loc="lower right")
-    baslik(fig, t, "29 Bilge-9B GGUF reposunun 9'u yanlış kural kullanıyor",
+    baslik(fig, t, "29 Bilge-9B GGUF reposunun 9'u farklı kural kullanıyor",
            "tokenizer.ggml.pre alanına göre repo ve indirme dağılımı · Hugging Face")
     kaydet(fig, cikti, "01-repolar", tema)
 
@@ -132,7 +133,7 @@ def sekil_kuantlar(veri, cikti, tema):
     ax.set_xlabel("Dosya boyutu (GB)", color=t["text2"]); ax.set_ylabel("Asıl modelle aynı ilk tahmin (%)", color=t["text2"])
     ax.set_ylim(55, 100); ax.set_xlim(1.8, 10.8)
     baslik(fig, t, "4 bitin altında kalite hızla düşüyor",
-           "Bilge-9B, 27 küçültme seviyesi, Türkçe ayarlı · BF16'ya göre aynı sonraki kelime oranı")
+           "Bilge-9B, 27 küçültme seviyesi (Q8_0 dışında Türkçe ayarlı) · BF16'ya göre aynı sonraki kelime oranı")
     kaydet(fig, cikti, "02-kuantlar", tema)
 
 
@@ -148,7 +149,7 @@ def sekil_imatrix(veri, cikti, tema):
     ax.set_yticks([0, 1]); ax.set_yticklabels(["Türkçe ayarlı", "Ayarsız"], color=t["text"])
     ax.invert_yaxis(); ax.set_xlim(0, b * 1.25)
     ax.set_xlabel("Asıl modelden ortalama sapma (KLD, düşük iyi)", color=t["text2"])
-    baslik(fig, t, "Türkçe ayar, aynı boyutta sapmayı %29 azaltıyor", "Bilge-9B Q4_K_M, 5,53 GB · BILGE-Wiki-Tr-Plus")
+    baslik(fig, t, "Türkçe ayar, aynı boyutta sapmayı %28,5 azaltıyor", "Bilge-9B Q4_K_M, 5,53 GB · BILGE-Wiki-Tr-Plus")
     kaydet(fig, cikti, "02-imatrix", tema)
 
 

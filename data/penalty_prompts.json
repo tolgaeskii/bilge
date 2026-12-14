@@ -1,0 +1,805 @@
+{
+ "note": "Sentences are from Turkish Wikipedia (CC BY-SA 4.0). Numbers and dates are random.",
+ "prompts": [
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: vida = 5998 adet. Sayı:",
+   "expected": "5998"
+  },
+  {
+   "task": "sequence",
+   "prompt": "51, 52, 53, 54, 55, 56, 57, 58,",
+   "expected": "59"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Bu da Yabguların otorite ve güçlerini etkilemeye başladı.\nAynısı: Bu da Yabguların otorite ve güçlerini etkilemeye başladı.\n\nMetin: Melikşah'ın hükümdar olduğu dönem Büyük Selçuklu Devleti'nin en parlak dönemidir.\nAynısı:",
+   "expected": "Melikşah'ın hükümdar olduğu dönem Büyük Selçuklu Devleti'nin en parlak dönemidir."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 08.09.1985 ->",
+   "expected": "08.09.1985"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: conta = 5731 adet. Sayı:",
+   "expected": "5731"
+  },
+  {
+   "task": "sequence",
+   "prompt": "56, 57, 58, 59, 60, 61, 62, 63,",
+   "expected": "64"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Ardından, 1141'de Katvan Muharebesi'nde Selçukluları mağlup eden Karahıtaylar’ın egemenliği altına girdiler.\nAynısı: Ardından, 1141'de Katvan Muharebesi'nde Selçukluları mağlup eden Karahıtaylar’ın egemenliği altına girdiler.\n\nMetin: Gazneliler adlarını başkent edindikleri, hâlen Afganistan sınırları içinde bulunan Gazne şehrinden almıştı.\nAynısı:",
+   "expected": "Gazneliler adlarını başkent edindikleri, hâlen Afganistan sınırları içinde bulunan Gazne şehrinden almıştı."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 07.06.1995 ->",
+   "expected": "07.06.1995"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: rulman = 7625 adet. Sayı:",
+   "expected": "7625"
+  },
+  {
+   "task": "sequence",
+   "prompt": "41, 42, 43, 44, 45, 46, 47, 48,",
+   "expected": "49"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Yazıtlardan Kül Tigin Yazıtı 732 yılında, Bilge Kağan Yazıtı 735 yılında yazılmışlardır.\nAynısı: Yazıtlardan Kül Tigin Yazıtı 732 yılında, Bilge Kağan Yazıtı 735 yılında yazılmışlardır.\n\nMetin: İktidarının ilk yıllarında Rumeli'ye seferler düzenledi.\nAynısı:",
+   "expected": "İktidarının ilk yıllarında Rumeli'ye seferler düzenledi."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 15.09.2010 ->",
+   "expected": "15.09.2010"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kayış = 9613 adet. Sayı:",
+   "expected": "9613"
+  },
+  {
+   "task": "sequence",
+   "prompt": "20, 21, 22, 23, 24, 25, 26, 27,",
+   "expected": "28"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Şehzadeliği döneminde Süleyman, sırasıyla Şarkî Karahisar, Bolu ve Kefe'de sancakbeyi olarak görev yaptı.\nAynısı: Şehzadeliği döneminde Süleyman, sırasıyla Şarkî Karahisar, Bolu ve Kefe'de sancakbeyi olarak görev yaptı.\n\nMetin: Bunun üzerine okunu sırayla tereddüt edenlerin üzerine çevirdi.\nAynısı:",
+   "expected": "Bunun üzerine okunu sırayla tereddüt edenlerin üzerine çevirdi."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 07.03.2002 ->",
+   "expected": "07.03.2002"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: somun = 2620 adet. Sayı:",
+   "expected": "2620"
+  },
+  {
+   "task": "sequence",
+   "prompt": "32, 33, 34, 35, 36, 37, 38, 39,",
+   "expected": "40"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: 1041 yılında da Gri hapishanesinde yeğeni tarafından öldürüldü.\nAynısı: 1041 yılında da Gri hapishanesinde yeğeni tarafından öldürüldü.\n\nMetin: 744'te Basmiller, başkent Ötüken'i ele geçirdi ve hüküm süren Özmiş Kağan'ı öldürdü.\nAynısı:",
+   "expected": "744'te Basmiller, başkent Ötüken'i ele geçirdi ve hüküm süren Özmiş Kağan'ı öldürdü."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 01.06.2016 ->",
+   "expected": "01.06.2016"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: sensör = 6791 adet. Sayı:",
+   "expected": "6791"
+  },
+  {
+   "task": "sequence",
+   "prompt": "51, 52, 53, 54, 55, 56, 57, 58,",
+   "expected": "59"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Babası altıncı Osmanlı padişahı II. Murad, annesi ise Hüma Hatun'dur.\nAynısı: Babası altıncı Osmanlı padişahı II. Murad, annesi ise Hüma Hatun'dur.\n\nMetin: Diğer kaynaklara göre ise Bursa doğrudan doğruya devlet merkezi yapılmıştır.\nAynısı:",
+   "expected": "Diğer kaynaklara göre ise Bursa doğrudan doğruya devlet merkezi yapılmıştır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 02.11.1972 ->",
+   "expected": "02.11.1972"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kablo = 1480 adet. Sayı:",
+   "expected": "1480"
+  },
+  {
+   "task": "sequence",
+   "prompt": "20, 21, 22, 23, 24, 25, 26, 27,",
+   "expected": "28"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Babası sekizinci Osmanlı padişahı II. Bayezid, annesi Ayşe Gülbahar Hatun'dur.\nAynısı: Babası sekizinci Osmanlı padişahı II. Bayezid, annesi Ayşe Gülbahar Hatun'dur.\n\nMetin: İtil Ön Bulgarları, İslamiyeti kabul etmeye başladılar.\nAynısı:",
+   "expected": "İtil Ön Bulgarları, İslamiyeti kabul etmeye başladılar."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 12.09.1983 ->",
+   "expected": "12.09.1983"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: filtre = 2361 adet. Sayı:",
+   "expected": "2361"
+  },
+  {
+   "task": "sequence",
+   "prompt": "46, 47, 48, 49, 50, 51, 52, 53,",
+   "expected": "54"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Yaklaşık 7 aylık bir saltanattan sonra 998 yılında ağabeyi tarafından öldürüldü.\nAynısı: Yaklaşık 7 aylık bir saltanattan sonra 998 yılında ağabeyi tarafından öldürüldü.\n\nMetin: Yaklaşık iki saat süren bu muharebe, tarihin en kısa süreli meydan savaşlarından biri olarak kabul edilir.\nAynısı:",
+   "expected": "Yaklaşık iki saat süren bu muharebe, tarihin en kısa süreli meydan savaşlarından biri olarak kabul edilir."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 24.02.1952 ->",
+   "expected": "24.02.1952"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: vida = 8840 adet. Sayı:",
+   "expected": "8840"
+  },
+  {
+   "task": "sequence",
+   "prompt": "14, 15, 16, 17, 18, 19, 20, 21,",
+   "expected": "22"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Melikşah Selçuklu ordusu başına geçti ve sultanlığını ilan etti.\nAynısı: Melikşah Selçuklu ordusu başına geçti ve sultanlığını ilan etti.\n\nMetin: Ancak bu harekâtlar sınırlı bir başarı sağladı ve Selçuklular karşısında kesin bir zafer kazanamadı.\nAynısı:",
+   "expected": "Ancak bu harekâtlar sınırlı bir başarı sağladı ve Selçuklular karşısında kesin bir zafer kazanamadı."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 28.12.2024 ->",
+   "expected": "28.12.2024"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: conta = 5126 adet. Sayı:",
+   "expected": "5126"
+  },
+  {
+   "task": "sequence",
+   "prompt": "37, 38, 39, 40, 41, 42, 43, 44,",
+   "expected": "45"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: 11 yaşına geldiğinde, idari yönden tecrübe kazanması amacıyla Saruhan Sancağı'na tayin edildi.\nAynısı: 11 yaşına geldiğinde, idari yönden tecrübe kazanması amacıyla Saruhan Sancağı'na tayin edildi.\n\nMetin: Osmanlı Devleti ayrıca Şiilik inancını sapkınlık olarak görmüştür.\nAynısı:",
+   "expected": "Osmanlı Devleti ayrıca Şiilik inancını sapkınlık olarak görmüştür."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 02.07.1998 ->",
+   "expected": "02.07.1998"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: rulman = 8931 adet. Sayı:",
+   "expected": "8931"
+  },
+  {
+   "task": "sequence",
+   "prompt": "34, 35, 36, 37, 38, 39, 40, 41,",
+   "expected": "42"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Seçimlerin ardından oluşan yeni Meclis-i Mebusan 17 Aralık 1908'de çalışmalarına başladı.\nAynısı: Seçimlerin ardından oluşan yeni Meclis-i Mebusan 17 Aralık 1908'de çalışmalarına başladı.\n\nMetin: Babası bu seferdeyken esir aldığı bir Karahanlı kale komutanı olan Yusuf Harzemi tarafından öldürüldü.\nAynısı:",
+   "expected": "Babası bu seferdeyken esir aldığı bir Karahanlı kale komutanı olan Yusuf Harzemi tarafından öldürüldü."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 26.11.1970 ->",
+   "expected": "26.11.1970"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kayış = 8436 adet. Sayı:",
+   "expected": "8436"
+  },
+  {
+   "task": "sequence",
+   "prompt": "7, 8, 9, 10, 11, 12, 13, 14,",
+   "expected": "15"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Göktürk Kağanlığı 552-745 yılları arasında varlığını sürdürdü.\nAynısı: Göktürk Kağanlığı 552-745 yılları arasında varlığını sürdürdü.\n\nMetin: Bunun üzerine II. Murad, kuşatmayı sona erdirdi ve Mihaloğlu Mehmet Bey'i isyanı bastırmakla görevlendirdi.\nAynısı:",
+   "expected": "Bunun üzerine II. Murad, kuşatmayı sona erdirdi ve Mihaloğlu Mehmet Bey'i isyanı bastırmakla görevlendirdi."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 03.03.1999 ->",
+   "expected": "03.03.1999"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: somun = 5566 adet. Sayı:",
+   "expected": "5566"
+  },
+  {
+   "task": "sequence",
+   "prompt": "36, 37, 38, 39, 40, 41, 42, 43,",
+   "expected": "44"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Yavuz Sultan Selim, Sadrazam Sinan Paşa ve Yunus Paşa kapıkulları ile merkezde yer alıyordu.\nAynısı: Yavuz Sultan Selim, Sadrazam Sinan Paşa ve Yunus Paşa kapıkulları ile merkezde yer alıyordu.\n\nMetin: Hatta İbn-i Batuta, Osman Gazi'yi \"ilk sultan\" olarak adlandırmaktadır.\nAynısı:",
+   "expected": "Hatta İbn-i Batuta, Osman Gazi'yi \"ilk sultan\" olarak adlandırmaktadır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 09.05.1955 ->",
+   "expected": "09.05.1955"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: sensör = 9812 adet. Sayı:",
+   "expected": "9812"
+  },
+  {
+   "task": "sequence",
+   "prompt": "43, 44, 45, 46, 47, 48, 49, 50,",
+   "expected": "51"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: O sırada Belh şehrinde bulunan Alp Arslan, Gaznelileri yenmiştir.\nAynısı: O sırada Belh şehrinde bulunan Alp Arslan, Gaznelileri yenmiştir.\n\nMetin: Halk bu toprakları işler, ürünlerin belirli bir bölümünü bağlı oldukları beye verirdi.\nAynısı:",
+   "expected": "Halk bu toprakları işler, ürünlerin belirli bir bölümünü bağlı oldukları beye verirdi."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 26.04.1970 ->",
+   "expected": "26.04.1970"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kablo = 4900 adet. Sayı:",
+   "expected": "4900"
+  },
+  {
+   "task": "sequence",
+   "prompt": "19, 20, 21, 22, 23, 24, 25, 26,",
+   "expected": "27"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Sasani Ordusu ise eşzamanlı olarak şehrin Asya'da kalan bölgesine saldırmıştır.\nAynısı: Sasani Ordusu ise eşzamanlı olarak şehrin Asya'da kalan bölgesine saldırmıştır.\n\nMetin: Yazıtlar, 1889 yılında Moğolistan'da Orhun Vadisi'nde bulunmuşlardır.\nAynısı:",
+   "expected": "Yazıtlar, 1889 yılında Moğolistan'da Orhun Vadisi'nde bulunmuşlardır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 18.05.1995 ->",
+   "expected": "18.05.1995"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: filtre = 2296 adet. Sayı:",
+   "expected": "2296"
+  },
+  {
+   "task": "sequence",
+   "prompt": "25, 26, 27, 28, 29, 30, 31, 32,",
+   "expected": "33"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Onlar daha sonra şiddetle hücuma geçtiler ve yorgun ve moralsiz olan Gazne ordusunu dağıttılar.\nAynısı: Onlar daha sonra şiddetle hücuma geçtiler ve yorgun ve moralsiz olan Gazne ordusunu dağıttılar.\n\nMetin: Son imparator II. Bahadır Şah'ın sadece şehir üzerinde otoritesi vardı.\nAynısı:",
+   "expected": "Son imparator II. Bahadır Şah'ın sadece şehir üzerinde otoritesi vardı."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 07.12.1951 ->",
+   "expected": "07.12.1951"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: vida = 7965 adet. Sayı:",
+   "expected": "7965"
+  },
+  {
+   "task": "sequence",
+   "prompt": "28, 29, 30, 31, 32, 33, 34, 35,",
+   "expected": "36"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Selçukluların 1157'de dağılması, Gaznelilere pek yarar sağlamadı.\nAynısı: Selçukluların 1157'de dağılması, Gaznelilere pek yarar sağlamadı.\n\nMetin: Karahanlılar ve Büveyhiler, Mevdud'un ittifak teklifini kabul ettiler.\nAynısı:",
+   "expected": "Karahanlılar ve Büveyhiler, Mevdud'un ittifak teklifini kabul ettiler."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 12.09.1971 ->",
+   "expected": "12.09.1971"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: conta = 8558 adet. Sayı:",
+   "expected": "8558"
+  },
+  {
+   "task": "sequence",
+   "prompt": "2, 3, 4, 5, 6, 7, 8, 9,",
+   "expected": "10"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Yerleştikleri toprakların verimli olması, ticareti iyi bilmeleri bu devlete güç kattı.\nAynısı: Yerleştikleri toprakların verimli olması, ticareti iyi bilmeleri bu devlete güç kattı.\n\nMetin: Babası Alparslan, kabiliyeti ve cesareti ile dikkati çeken Melikşah ile yakından ilgilendi.\nAynısı:",
+   "expected": "Babası Alparslan, kabiliyeti ve cesareti ile dikkati çeken Melikşah ile yakından ilgilendi."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 06.06.2019 ->",
+   "expected": "06.06.2019"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: rulman = 2472 adet. Sayı:",
+   "expected": "2472"
+  },
+  {
+   "task": "sequence",
+   "prompt": "11, 12, 13, 14, 15, 16, 17, 18,",
+   "expected": "19"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Han kendi adına para basıp hutbe okutabiliyordu ki bu iki simge önemli bağımsızlık simgelerindendir.\nAynısı: Han kendi adına para basıp hutbe okutabiliyordu ki bu iki simge önemli bağımsızlık simgelerindendir.\n\nMetin: Bu hem devletin gelirlerini azaltmış hem de yerli sanayinin gerilemesine yol açmıştı.\nAynısı:",
+   "expected": "Bu hem devletin gelirlerini azaltmış hem de yerli sanayinin gerilemesine yol açmıştı."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 01.02.2015 ->",
+   "expected": "01.02.2015"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kayış = 133 adet. Sayı:",
+   "expected": "133"
+  },
+  {
+   "task": "sequence",
+   "prompt": "54, 55, 56, 57, 58, 59, 60, 61,",
+   "expected": "62"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Bağımsız bir devlet olarak tarih sahnesine çıkması, yaygın kabule göre 1299 yılında oldu.\nAynısı: Bağımsız bir devlet olarak tarih sahnesine çıkması, yaygın kabule göre 1299 yılında oldu.\n\nMetin: Mete, babası Teoman Yüeçiler'in topraklarına girmeden Yüeçiler'in elinden kaçtı.\nAynısı:",
+   "expected": "Mete, babası Teoman Yüeçiler'in topraklarına girmeden Yüeçiler'in elinden kaçtı."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 12.02.1997 ->",
+   "expected": "12.02.1997"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: somun = 5059 adet. Sayı:",
+   "expected": "5059"
+  },
+  {
+   "task": "sequence",
+   "prompt": "14, 15, 16, 17, 18, 19, 20, 21,",
+   "expected": "22"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Rey'i fethedip yeniden imar ettikten sonra burayı başkenti yaptı.\nAynısı: Rey'i fethedip yeniden imar ettikten sonra burayı başkenti yaptı.\n\nMetin: İdil Ön Bulgarlarının kuzeyde kurdukları hanlık, bölgede önemli ticari güce sahip olmuştur.\nAynısı:",
+   "expected": "İdil Ön Bulgarlarının kuzeyde kurdukları hanlık, bölgede önemli ticari güce sahip olmuştur."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 18.03.2026 ->",
+   "expected": "18.03.2026"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: sensör = 4166 adet. Sayı:",
+   "expected": "4166"
+  },
+  {
+   "task": "sequence",
+   "prompt": "9, 10, 11, 12, 13, 14, 15, 16,",
+   "expected": "17"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Buradan Türk Hakanlığı adının çıkarılması doğru bir sonuç olmaz.\nAynısı: Buradan Türk Hakanlığı adının çıkarılması doğru bir sonuç olmaz.\n\nMetin: \"Hükümdar\", \"Bey\" anlamına gelen hüdavendigâr (Osmanlıca: خداوندگار) ünvanı verilmiştir.\nAynısı:",
+   "expected": "\"Hükümdar\", \"Bey\" anlamına gelen hüdavendigâr (Osmanlıca: خداوندگار) ünvanı verilmiştir."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 04.06.2012 ->",
+   "expected": "04.06.2012"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kablo = 1860 adet. Sayı:",
+   "expected": "1860"
+  },
+  {
+   "task": "sequence",
+   "prompt": "56, 57, 58, 59, 60, 61, 62, 63,",
+   "expected": "64"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: İmparatorluğun klasik döneminin, Ekber Şah'ın 1556 yılında tahta çıkması ile başladığı kabul edilir.\nAynısı: İmparatorluğun klasik döneminin, Ekber Şah'ın 1556 yılında tahta çıkması ile başladığı kabul edilir.\n\nMetin: Kuvâ-yi Milliye ile yapılan gerilla savaşı tekniği güneyde Fransızlara karşı başarılı olmuştu.\nAynısı:",
+   "expected": "Kuvâ-yi Milliye ile yapılan gerilla savaşı tekniği güneyde Fransızlara karşı başarılı olmuştu."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 27.12.1959 ->",
+   "expected": "27.12.1959"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: filtre = 6346 adet. Sayı:",
+   "expected": "6346"
+  },
+  {
+   "task": "sequence",
+   "prompt": "17, 18, 19, 20, 21, 22, 23, 24,",
+   "expected": "25"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: 16 Haziran 1389'dan 20 Temmuz 1402'ye kadar yaklaşık 13 yıl boyunca Osmanlı İmparatorluğu'na hükmetti.\nAynısı: 16 Haziran 1389'dan 20 Temmuz 1402'ye kadar yaklaşık 13 yıl boyunca Osmanlı İmparatorluğu'na hükmetti.\n\nMetin: Birçok kişi ilk Türkçe yapıt olarak bilse de ilk Türkçe yapıt Çoyr Yazıtıdır.\nAynısı:",
+   "expected": "Birçok kişi ilk Türkçe yapıt olarak bilse de ilk Türkçe yapıt Çoyr Yazıtıdır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 20.05.1965 ->",
+   "expected": "20.05.1965"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: vida = 5799 adet. Sayı:",
+   "expected": "5799"
+  },
+  {
+   "task": "sequence",
+   "prompt": "31, 32, 33, 34, 35, 36, 37, 38,",
+   "expected": "39"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: İstanbul, jeopolitik konumu nedeniyle daha önce de defalarca kuşatılmıştı.\nAynısı: İstanbul, jeopolitik konumu nedeniyle daha önce de defalarca kuşatılmıştı.\n\nMetin: Oğuz Kağan Destanı'ndaki Oğuz Kağan ile aynı kişi olduğu düşünülmektedir.\nAynısı:",
+   "expected": "Oğuz Kağan Destanı'ndaki Oğuz Kağan ile aynı kişi olduğu düşünülmektedir."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 16.02.2021 ->",
+   "expected": "16.02.2021"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: conta = 8603 adet. Sayı:",
+   "expected": "8603"
+  },
+  {
+   "task": "sequence",
+   "prompt": "16, 17, 18, 19, 20, 21, 22, 23,",
+   "expected": "24"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Said Efendi ve İbrahim Müteferrika Avrupa'dan matbaayı getirmişlerdir.\nAynısı: Said Efendi ve İbrahim Müteferrika Avrupa'dan matbaayı getirmişlerdir.\n\nMetin: Bu isimlendirmeler Kumanlar'ın saç renklerine ithafen yapılmış olmalıdır.\nAynısı:",
+   "expected": "Bu isimlendirmeler Kumanlar'ın saç renklerine ithafen yapılmış olmalıdır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 27.06.2008 ->",
+   "expected": "27.06.2008"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: rulman = 9690 adet. Sayı:",
+   "expected": "9690"
+  },
+  {
+   "task": "sequence",
+   "prompt": "23, 24, 25, 26, 27, 28, 29, 30,",
+   "expected": "31"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: 11. yüzyılın sonlarına doğru Selçuklu İmparatorluğu’nun himayesine girdiler.\nAynısı: 11. yüzyılın sonlarına doğru Selçuklu İmparatorluğu’nun himayesine girdiler.\n\nMetin: Doğu Karahanlıları Karahitaylar, Batı Karahanlılar'ı ise Harzemşahlar yıktı.\nAynısı:",
+   "expected": "Doğu Karahanlıları Karahitaylar, Batı Karahanlılar'ı ise Harzemşahlar yıktı."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 03.02.1961 ->",
+   "expected": "03.02.1961"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kayış = 8208 adet. Sayı:",
+   "expected": "8208"
+  },
+  {
+   "task": "sequence",
+   "prompt": "50, 51, 52, 53, 54, 55, 56, 57,",
+   "expected": "58"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Sınırlar Anadolu'dan Umman'a Kafkasya'dan Hindistan önlerine uzandı.\nAynısı: Sınırlar Anadolu'dan Umman'a Kafkasya'dan Hindistan önlerine uzandı.\n\nMetin: Babası I. Mehmed'in ölümü üzerine 26 Mayıs 1421'de, 17 yaşındayken Osmanlı padişahı oldu.\nAynısı:",
+   "expected": "Babası I. Mehmed'in ölümü üzerine 26 Mayıs 1421'de, 17 yaşındayken Osmanlı padişahı oldu."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 10.05.1978 ->",
+   "expected": "10.05.1978"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: somun = 2859 adet. Sayı:",
+   "expected": "2859"
+  },
+  {
+   "task": "sequence",
+   "prompt": "21, 22, 23, 24, 25, 26, 27, 28,",
+   "expected": "29"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Tonyukuk, bilgisi ve tecrübesiyle Bilge Kağan'a yol gösteriyordu.\nAynısı: Tonyukuk, bilgisi ve tecrübesiyle Bilge Kağan'a yol gösteriyordu.\n\nMetin: Orijinal Çin kaynaklarına göre Hunların kökenlerinin Türk olduğu yönünde deliller öne sürülmektedir.\nAynısı:",
+   "expected": "Orijinal Çin kaynaklarına göre Hunların kökenlerinin Türk olduğu yönünde deliller öne sürülmektedir."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 14.09.2021 ->",
+   "expected": "14.09.2021"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: sensör = 5535 adet. Sayı:",
+   "expected": "5535"
+  },
+  {
+   "task": "sequence",
+   "prompt": "21, 22, 23, 24, 25, 26, 27, 28,",
+   "expected": "29"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Dede Korkut destanlarında, Oğuzlar'ın Salur boyuyla çarpışan Peçenekler için \"Beçenek\" adı kullanılmıştır.\nAynısı: Dede Korkut destanlarında, Oğuzlar'ın Salur boyuyla çarpışan Peçenekler için \"Beçenek\" adı kullanılmıştır.\n\nMetin: Ak Koyunlu Sultanı Yaqubda, Azerbaycan dilinde şiirler yazmıştır.\nAynısı:",
+   "expected": "Ak Koyunlu Sultanı Yaqubda, Azerbaycan dilinde şiirler yazmıştır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 24.11.2013 ->",
+   "expected": "24.11.2013"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kablo = 6704 adet. Sayı:",
+   "expected": "6704"
+  },
+  {
+   "task": "sequence",
+   "prompt": "21, 22, 23, 24, 25, 26, 27, 28,",
+   "expected": "29"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Ebu'l Gazi Bahadır Han ise, Sultan Gazneli Mahmud'un babası Sebük Tigin'in kayı boyundan olduğunu belirtir.\nAynısı: Ebu'l Gazi Bahadır Han ise, Sultan Gazneli Mahmud'un babası Sebük Tigin'in kayı boyundan olduğunu belirtir.\n\nMetin: 698 yılında, amcası Kapgan Kağan'ın isteği üzerine Türgişler ile yapılan Bolçu Savaşı'na katıldı.\nAynısı:",
+   "expected": "698 yılında, amcası Kapgan Kağan'ın isteği üzerine Türgişler ile yapılan Bolçu Savaşı'na katıldı."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 06.04.2009 ->",
+   "expected": "06.04.2009"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: filtre = 3708 adet. Sayı:",
+   "expected": "3708"
+  },
+  {
+   "task": "sequence",
+   "prompt": "56, 57, 58, 59, 60, 61, 62, 63,",
+   "expected": "64"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Melikşah babası ile birlikte küçük yaşta Gürcistan seferine katıldı.\nAynısı: Melikşah babası ile birlikte küçük yaşta Gürcistan seferine katıldı.\n\nMetin: Şyung-nu halkı hakkındaki bütün bilgiler dağınık Çin kaynaklarına ve arkeolojik bulgulara dayanmaktadır.\nAynısı:",
+   "expected": "Şyung-nu halkı hakkındaki bütün bilgiler dağınık Çin kaynaklarına ve arkeolojik bulgulara dayanmaktadır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 23.06.1994 ->",
+   "expected": "23.06.1994"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: vida = 6813 adet. Sayı:",
+   "expected": "6813"
+  },
+  {
+   "task": "sequence",
+   "prompt": "54, 55, 56, 57, 58, 59, 60, 61,",
+   "expected": "62"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Bu ilk heyetler 1887 ile 1888'de Finlandiya'dan Sibirya'ya gönderilen Fin araştırma heyetleri idi.\nAynısı: Bu ilk heyetler 1887 ile 1888'de Finlandiya'dan Sibirya'ya gönderilen Fin araştırma heyetleri idi.\n\nMetin: Bazı kitabelerde Melikû'l-Âdil İl Gazi es-Sultan Giyâsû'd-Dünya ve'd-Din şanı ile anılmıştır.\nAynısı:",
+   "expected": "Bazı kitabelerde Melikû'l-Âdil İl Gazi es-Sultan Giyâsû'd-Dünya ve'd-Din şanı ile anılmıştır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 26.10.1998 ->",
+   "expected": "26.10.1998"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: conta = 3588 adet. Sayı:",
+   "expected": "3588"
+  },
+  {
+   "task": "sequence",
+   "prompt": "10, 11, 12, 13, 14, 15, 16, 17,",
+   "expected": "18"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Yüeçi ve Tunguz milletlerini de yenerek devletini Hazar Denizi'nden Mançurya'ya kadar uzatmıştır.\nAynısı: Yüeçi ve Tunguz milletlerini de yenerek devletini Hazar Denizi'nden Mançurya'ya kadar uzatmıştır.\n\nMetin: Ancak saldırıları başarısız olmuş ve geri çekilmek zorunda kalmışlardır.\nAynısı:",
+   "expected": "Ancak saldırıları başarısız olmuş ve geri çekilmek zorunda kalmışlardır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 15.12.2022 ->",
+   "expected": "15.12.2022"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: rulman = 2191 adet. Sayı:",
+   "expected": "2191"
+  },
+  {
+   "task": "sequence",
+   "prompt": "28, 29, 30, 31, 32, 33, 34, 35,",
+   "expected": "36"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Altay kavimlerini egemenliği altına alarak askerî ve stratejik olarak daha güçlü bir hâle geldi.\nAynısı: Altay kavimlerini egemenliği altına alarak askerî ve stratejik olarak daha güçlü bir hâle geldi.\n\nMetin: Türbesi İstanbul'un Fatih ilçesindeki Yavuz Selim Camii'nde yer almaktadır.\nAynısı:",
+   "expected": "Türbesi İstanbul'un Fatih ilçesindeki Yavuz Selim Camii'nde yer almaktadır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 09.06.1965 ->",
+   "expected": "09.06.1965"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kayış = 5344 adet. Sayı:",
+   "expected": "5344"
+  },
+  {
+   "task": "sequence",
+   "prompt": "18, 19, 20, 21, 22, 23, 24, 25,",
+   "expected": "26"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Kutlu Bey'in mezarı Bayburt ilinin Sünür köyündedir.\nAynısı: Kutlu Bey'in mezarı Bayburt ilinin Sünür köyündedir.\n\nMetin: İtalya'yı işgal etti ve kuzey vilayetlerini yağmaladı, ancak Roma'ya ilerlemedi.\nAynısı:",
+   "expected": "İtalya'yı işgal etti ve kuzey vilayetlerini yağmaladı, ancak Roma'ya ilerlemedi."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 27.08.1983 ->",
+   "expected": "27.08.1983"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: somun = 2482 adet. Sayı:",
+   "expected": "2482"
+  },
+  {
+   "task": "sequence",
+   "prompt": "35, 36, 37, 38, 39, 40, 41, 42,",
+   "expected": "43"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Gazneli ordusu bu hücuma rağmen öğleye doğru kaleye ulaşabildi.\nAynısı: Gazneli ordusu bu hücuma rağmen öğleye doğru kaleye ulaşabildi.\n\nMetin: Kavurt Bey idam edildi ve iki oğlunun gözlerine mil çekilip kör edildiler.\nAynısı:",
+   "expected": "Kavurt Bey idam edildi ve iki oğlunun gözlerine mil çekilip kör edildiler."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 21.05.1979 ->",
+   "expected": "21.05.1979"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: sensör = 5536 adet. Sayı:",
+   "expected": "5536"
+  },
+  {
+   "task": "sequence",
+   "prompt": "10, 11, 12, 13, 14, 15, 16, 17,",
+   "expected": "18"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Aşıkpaşazade ise Orhan Bey'in Süleyman Paşa ile aynı yılda öldüğünü bildirmektedir.\nAynısı: Aşıkpaşazade ise Orhan Bey'in Süleyman Paşa ile aynı yılda öldüğünü bildirmektedir.\n\nMetin: Nihayet 1422'de isyan bastırıldı ve Mustafa Çelebi idam edildi.\nAynısı:",
+   "expected": "Nihayet 1422'de isyan bastırıldı ve Mustafa Çelebi idam edildi."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 18.02.1984 ->",
+   "expected": "18.02.1984"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: kablo = 4909 adet. Sayı:",
+   "expected": "4909"
+  },
+  {
+   "task": "sequence",
+   "prompt": "37, 38, 39, 40, 41, 42, 43, 44,",
+   "expected": "45"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: Bunun üzerine Tuğrul önderliğindeki Selçuklular, birkaç aşamada Gaznelilerle savaştılar.\nAynısı: Bunun üzerine Tuğrul önderliğindeki Selçuklular, birkaç aşamada Gaznelilerle savaştılar.\n\nMetin: Kendisi Baideng Muharebesi sırasında Han Hanedanlığı'nı yenmiş ve vergiye bağlamıştır.\nAynısı:",
+   "expected": "Kendisi Baideng Muharebesi sırasında Han Hanedanlığı'nı yenmiş ve vergiye bağlamıştır."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 15.11.2001 ->",
+   "expected": "15.11.2001"
+  },
+  {
+   "task": "number",
+   "prompt": "Kayıt: kalem = 357 adet. Sayı: 357\nKayıt: defter = 64 adet. Sayı: 64\nKayıt: silgi = 2918 adet. Sayı: 2918\nKayıt: filtre = 6645 adet. Sayı:",
+   "expected": "6645"
+  },
+  {
+   "task": "sequence",
+   "prompt": "2, 3, 4, 5, 6, 7, 8, 9,",
+   "expected": "10"
+  },
+  {
+   "task": "sentence",
+   "prompt": "Metin: Hava bugün çok güzel.\nAynısı: Hava bugün çok güzel.\n\nMetin: 1432'de Arnavut İsyanları çıktı ve 1435'te Evrenosoğlu Ali Bey tarafından bu isyanlar bastırıldı.\nAynısı: 1432'de Arnavut İsyanları çıktı ve 1435'te Evrenosoğlu Ali Bey tarafından bu isyanlar bastırıldı.\n\nMetin: Yine yenişemeyen taraflar Çuş Irmağı başında üçüncü kez vuruştular.\nAynısı:",
+   "expected": "Yine yenişemeyen taraflar Çuş Irmağı başında üçüncü kez vuruştular."
+  },
+  {
+   "task": "date",
+   "prompt": "Doğum tarihi: 03.07.1984 -> 03.07.1984\nDoğum tarihi: 21.11.1969 -> 21.11.1969\nDoğum tarihi: 18.12.1992 ->",
+   "expected": "18.12.1992"
+  }
+ ]
+}

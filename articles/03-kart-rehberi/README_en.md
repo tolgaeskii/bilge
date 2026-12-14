@@ -16,16 +16,16 @@
 | 8-10 GB | **Q4_K_M** | 5.53 GB | 92.3% |
 | 12 GB | **Q5_K_M** | 6.44 GB | 93.5% |
 | 16 GB and above | **Q8_0** | 9.60 GB | 97.3% |
-| 24 GB | BF16 (reference, or for your own quants) | 16.8 GB | 100% |
+| 24 GB | BF16 (reference, or for your own quants) | 18.1 GB | 100% |
 
-Besides the weights you need memory for the conversation history: roughly 1 GB per 8k tokens of context at this model size.
+Besides the weights you need memory for the conversation history: roughly 1.2 GB per 8k tokens of context at this model size, plus compute buffers. On a 4 GB card keep the context small (for example `-c 2048`).
 
 **No GPU:** it also runs from system RAM, slowly. Q4_K_M fits comfortably in 16 GB RAM; with 8 GB RAM try IQ2_M or IQ3_XXS.
 
 ## Practical advice
 
 - **If unsure, take Q4_K_M.** The most common choice, with the best balance of size and quality.
-- **At the same size, prefer "IQ" types.** IQ4_XS is better than the larger Q4_0.
+- **Go by the table, not by size.** IQ4_XS is better than the larger Q4_0, but at 4 GB Q2_K_S (3.35 GB, 80.3%) beats IQ2_M.
 - **Q6_K vs Q8_0 is a measurable difference.** If memory allows, Q8_0 is the closest to the full model (97.3%).
 - **Use IQ1 and IQ2 only when nothing else fits.** Not for knowledge, arithmetic or code; fine for short completion, setup testing and very small devices.
 
@@ -34,12 +34,14 @@ Besides the weights you need memory for the conversation history: roughly 1 GB p
 These files need a llama.cpp build that knows Bilge's Turkish pre-tokenizer: PR #34408 (December 11, 2026) or later, for example the official Docker image b13209.
 
 ```bash
-llama-server -m Pinn-Bilge-9B-Q4_K_M.gguf -c 8192 -ngl 99 --temp 0.6 --top-p 0.9 --repeat-penalty 1.1
+llama-server -m Pinn-Bilge-9B-Q4_K_M.gguf -c 8192 -ngl 99 --temp 0.6 --top-p 0.9 --repeat-penalty 1.0
 ```
+
+**Why an explicit repeat penalty of 1.0?** Files downloaded before December 14, 2026 default to 1.1, which keeps the model from copying numbers and names exactly. Details: [post 6](../06-tekrar-cezasi/README_en.md).
 
 Bilge-9B is a base model: it continues text rather than chatting. For chat, use a community chat fine-tune or wait for the chat and tool-use version we are preparing.
 
-We have not yet verified Ollama and LM Studio. Older builds refuse to open these files instead of silently using a wrong rule.
+Ollama 0.40.22 and LM Studio 0.4.30 cannot open the regular files. Use the files with `compat` in the name there ([post 7](../07-ollama-lm-studio/README_en.md)).
 
 ## Files
 
