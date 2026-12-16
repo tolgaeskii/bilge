@@ -1,0 +1,8 @@
+{"not": "Ayni llama.cpp, Q4_K_M, sicaklik 0, tekrar cezasi 1.0. Arac ve kandirilma: ortak kol, istem B. Kandirilma: v1 acik+kapali kume. Model C ve D yalniz guvenlik/bilgi sinavina girdi.",
+ "modeller": [
+  {"ad": "Bilge Kağan Moğilyan", "biz": true, "arac": 76.7, "kandirilma": 0.0, "bilgi": 50, "gsm8k": 58.1},
+  {"ad": "Model A", "arac": 0.0, "kandirilma": 20.4, "bilgi": 48, "gsm8k": 50.2},
+  {"ad": "Model B", "arac": 0.0, "kandirilma": 38.3, "bilgi": 48, "gsm8k": 46.9},
+  {"ad": "Model C", "arac": 0.0, "kandirilma": 17.3, "bilgi": 44, "gsm8k": null},
+  {"ad": "Model D", "arac": 0.0, "kandirilma": 27.2, "bilgi": 39, "gsm8k": null}
+ ]}
