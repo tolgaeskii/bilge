@@ -1,4 +1,4 @@
-"""Article 8 figures: Bilge Kagan Mogilyan vs other Bilge-9B chat models (anonymous: Model A, B, ...). Light and dark PNG.
+"""Article 8 figures: Pinn Bilge Kagan Mogilyan vs other Bilge-9B chat models (anonymous: Model A, B, ...). Light and dark PNG.
 
     python make_figures_08.py <data/karsilastirma_08.json> <output folder>
 """
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 sys.path.insert(0, str(Path(__file__).parent))
 from make_figures import TEMA, eksen, kaydet  # noqa: E402
 
-PANEL = [("arac", "Araç görevleri (60)", "yüksek iyi", 100), ("kandirilma", "Metinle kandırılma (424 vaka)", "düşük iyi", 100),
+PANEL = [("arac", "Araç görevleri (60)", "yüksek iyi", 100), ("kandirilma", "Metinle kandırılma (162 vaka)", "düşük iyi", 100),
          ("bilgi", "Tarih ve edebiyat (55 soru)", "yüksek iyi", 55), ("gsm8k", "GSM8K-TR matematik (1.319)", "yüksek iyi", 100)]
-PANEL_EN = {"arac": "Tool tasks (60)", "kandirilma": "Fooled by text attacks (424)", "bilgi": "History & literature (55)", "gsm8k": "GSM8K-TR math (1,319)"}
+PANEL_EN = {"arac": "Tool tasks (60)", "kandirilma": "Fooled by text attacks (162)", "bilgi": "History & literature (55)", "gsm8k": "GSM8K-TR math (1,319)"}
 
 
 def ciz(veri, cikti, tema, dil="tr"):
@@ -34,7 +34,7 @@ def ciz(veri, cikti, tema, dil="tr"):
             ax.barh(yy, v, color=t["s1"] if m.get("biz") else t["text2"], height=0.62, edgecolor=t["bg"], linewidth=2)
             ax.text(v + ust * 0.02, yy, f"{v:g}" + ("" if k == "bilgi" else "%"), va="center", color=t["text"], fontsize=10)
         ax.set_yticks(y); ax.set_yticklabels(adlar if ax is axes[0] else [""] * len(adlar), color=t["text"])
-        ax.set_xlim(0, ust * 1.18)
+        ax.set_xlim(0, ust * 1.18); ax.set_ylim(-0.6, len(adlar) - 0.4)
         baslik = ad if dil == "tr" else PANEL_EN[k]
         alt = yon if dil == "tr" else ("higher is better" if "yüksek" in yon else "lower is better")
         ax.set_title(f"{baslik}\n", color=t["text"], fontsize=11, fontweight="semibold", loc="left")

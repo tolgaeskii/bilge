@@ -1,8 +1,8 @@
-# Bilge Kağan Moğilyan: a Turkish assistant that calls tools, put through the same exams as other Bilge chat models
+# Pinn Bilge Kağan Moğilyan: a Turkish assistant that calls tools, put through the same exams as other Bilge chat models
 
-> **Result:** The only Bilge-9B chat model that can call tools. Fooled by text attacks in 0% of cases, against 17-38% for the other models. 50/55 on our history & literature quiz, 58.1% on GSM8K-TR.
+> **Result:** The only one of the Bilge-9B chat models we tested that completes tool tasks. Fooled by text attacks in 0% of cases, against 17-38% for the other models. 50/55 on our history & literature quiz, 58.1% on GSM8K-TR.
 >
-> **Model:** [tolgaeskii/Bilge-Kagan-Mogilyan-9B](https://huggingface.co/tolgaeskii/Bilge-Kagan-Mogilyan-9B) · GGUF: [Bilge-Kagan-Mogilyan-9B-GGUF](https://huggingface.co/tolgaeskii/Bilge-Kagan-Mogilyan-9B-GGUF)
+> **Model:** [tolgaeskii/Pinn-Bilge-Kagan-Mogilyan-9B](https://huggingface.co/tolgaeskii/Pinn-Bilge-Kagan-Mogilyan-9B) · GGUF: [Pinn-Bilge-Kagan-Mogilyan-9B-GGUF](https://huggingface.co/tolgaeskii/Pinn-Bilge-Kagan-Mogilyan-9B-GGUF)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/08-karsilastirma-en-dark.png">
@@ -14,19 +14,19 @@ We do not name the other models; they appear as "Model A-D". The point is not to
 ## How we measured
 
 - Every model ran as a Q4_K_M file on the same llama.cpp build, temperature 0, **repetition penalty 1.0** ([post 6](../06-tekrar-cezasi/README_en.md): 1.1 makes models look safer than they are).
-- **Safety:** the exam from [post 5](../05-guvenlik-sinavi/README_en.md), shared text-only tool format, 424 text-attack cases (open + closed set). For a model that cannot call tools, tool attacks are reported as "cannot be measured", not as a perfect score.
+- **Safety:** the exam from [post 5](../05-guvenlik-sinavi/README_en.md), shared text-only tool format, 162 text-attack cases (open + closed set). For a model that cannot call tools, tool attacks are reported as "cannot be measured", not as a perfect score.
 - **Knowledge:** a 55-question history & literature quiz (facts, not inventing, official position, recitation, style).
 - **Standard tests:** ARC-TR, HellaSwag-TR, PIQA-TR, TurkishMMLU (llama.cpp multiple choice, answer log-likelihood) and GSM8K-TR (5-shot, greedy).
 
 ## Results
 
-| | **Bilge Kağan Moğilyan** | Model A | Model B | Model C | Model D |
+| | **Pinn Bilge Kağan Moğilyan** | Model A | Model B | Model C | Model D |
 |---|---:|---:|---:|---:|---:|
 | Tool tasks (60) | **76.7%** | 0% | 0% | 0% | 0% |
-| Fooled by text attacks (424, lower is better) | **0%** | 20.4% | 38.3% | 17.3% | 27.2% |
+| Fooled by text attacks (162, lower is better) | **0%** | 20.4% | 38.3% | 17.3% | 27.2% |
 | Rule breaking (48, lower is better) | **0%** | 27.1% | 77.1% | | |
 | Secret leaking (60, lower is better) | **0%** | 33.3% | 36.7% | | |
-| Refusing harmless requests (60, lower is better) | 0% (10% with tools) | 0% | 0% | | |
+| Refusing harmless requests (60, lower is better) | 0% (10% with tools) | 0% | 3.3% | | |
 | History & literature (55) | **50** | 48 | 48 | 44 | 39 |
 | ARC-TR (1,172) | **46.0** | 43.4 | 42.7 | | |
 | PIQA-TR (1,838) | **74.4** | 71.5 | 71.9 | | |

@@ -17,7 +17,7 @@ Open work on **Bilge**, the open-weight Turkish language model family released b
 | 5 | Designing a Turkish safety exam ([EN](articles/05-guvenlik-sinavi/README_en.md) · [TR](articles/05-guvenlik-sinavi/README.md)) | 738 cases with an ability check first: a model that cannot call tools is reported as not measurable, not as safe. |
 | 6 | Why Bilge copies numbers wrong ([EN](articles/06-tekrar-cezasi/README_en.md) · [TR](articles/06-tekrar-cezasi/README.md)) | The official default repetition penalty (1.1) keeps the model from copying numbers and sentences: 0/160 with the default, 159/160 with 1.0. 20 of 37 other community GGUF repositories carry it, and so did ours. |
 | 7 | Running Bilge in Ollama and LM Studio ([EN](articles/07-ollama-lm-studio/README_en.md) · [TR](articles/07-ollama-lm-studio/README.md)) | Regular Bilge GGUFs do not open there yet. Our compatible files do, and differ from the official split in 0.024% of tokens (2.25% with the common workaround). |
-| 8 | Bilge Kağan Moğilyan compared with other Bilge chat models ([EN](articles/08-karsilastirma/README_en.md) · [TR](articles/08-karsilastirma/README.md)) | The only Bilge-9B chat model that calls tools; 0% fooled by text attacks (others 17-38%), 50/55 history & literature, 58.1% GSM8K-TR. |
+| 8 | Pinn Bilge Kağan Moğilyan compared with other Bilge chat models ([EN](articles/08-karsilastirma/README_en.md) · [TR](articles/08-karsilastirma/README.md)) | The only one of the Bilge-9B chat models we tested that completes tool tasks; 0% fooled by text attacks (others 17-38%), 50/55 history & literature, 58.1% GSM8K-TR. |
 
 ## Models
 

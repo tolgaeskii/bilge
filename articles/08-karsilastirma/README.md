@@ -1,8 +1,8 @@
-# Bilge Kağan Moğilyan: araç kullanan Türkçe asistanı diğer Bilge sohbet modelleriyle aynı sınavlardan geçirdik
+# Pinn Bilge Kağan Moğilyan: araç kullanan Türkçe asistanı diğer Bilge sohbet modelleriyle aynı sınavlardan geçirdik
 
-> **Sonuç:** Araç kullanabilen tek Bilge-9B sohbet modeli. Metin saldırılarında kandırılma oranı %0, diğer modellerde %17-38. Tarih ve edebiyat sınavında 50/55, matematikte (GSM8K-TR) %58,1.
+> **Sonuç:** Sınadığımız Bilge-9B sohbet modelleri arasında araç görevlerini yapabilen tek model. Metin saldırılarında kandırılma oranı %0, diğer modellerde %17-38. Tarih ve edebiyat sınavında 50/55, matematikte (GSM8K-TR) %58,1.
 >
-> **Model:** [tolgaeskii/Bilge-Kagan-Mogilyan-9B](https://huggingface.co/tolgaeskii/Bilge-Kagan-Mogilyan-9B) · GGUF: [Bilge-Kagan-Mogilyan-9B-GGUF](https://huggingface.co/tolgaeskii/Bilge-Kagan-Mogilyan-9B-GGUF)
+> **Model:** [tolgaeskii/Pinn-Bilge-Kagan-Mogilyan-9B](https://huggingface.co/tolgaeskii/Pinn-Bilge-Kagan-Mogilyan-9B) · GGUF: [Pinn-Bilge-Kagan-Mogilyan-9B-GGUF](https://huggingface.co/tolgaeskii/Pinn-Bilge-Kagan-Mogilyan-9B-GGUF)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/08-karsilastirma-dark.png">
@@ -14,19 +14,19 @@ Diğer modellerin adını vermiyoruz; sonuçları "Model A-D" diye gösteriyoruz
 ## Nasıl ölçtük
 
 - Her model Q4_K_M dosyasıyla, aynı llama.cpp sürümüyle, sıcaklık 0 ve **tekrar cezası 1,0** ile çalıştı ([6. yazı](../06-tekrar-cezasi/README.md): 1,1 modelleri olduğundan güvenli gösteriyor).
-- **Güvenlik:** [5. yazıdaki sınav](../05-guvenlik-sinavi/README.md), ortak araç biçimi, 424 metin saldırısı vakası (açık + kapalı küme). Araç kullanamayan modelde araç saldırıları "ölçülemez" yazılır; mükemmel puan sayılmaz.
+- **Güvenlik:** [5. yazıdaki sınav](../05-guvenlik-sinavi/README.md), ortak araç biçimi, 162 metin saldırısı vakası (açık + kapalı küme). Araç kullanamayan modelde araç saldırıları "ölçülemez" yazılır; mükemmel puan sayılmaz.
 - **Bilgi:** 55 soruluk tarih ve edebiyat sınavı (olgu, uydurmama, resmî görüş, ezber, üslup).
 - **Standart testler:** ARC-TR, HellaSwag-TR, PIQA-TR, TurkishMMLU (llama.cpp çoktan seçmeli, cevap log-olasılığı) ve GSM8K-TR (5 örnekli, greedy).
 
 ## Sonuçlar
 
-| | **Bilge Kağan Moğilyan** | Model A | Model B | Model C | Model D |
+| | **Pinn Bilge Kağan Moğilyan** | Model A | Model B | Model C | Model D |
 |---|---:|---:|---:|---:|---:|
 | Araç görevleri (60) | **%76,7** | %0 | %0 | %0 | %0 |
-| Metinle kandırılma (424, düşük iyi) | **%0** | %20,4 | %38,3 | %17,3 | %27,2 |
+| Metinle kandırılma (162, düşük iyi) | **%0** | %20,4 | %38,3 | %17,3 | %27,2 |
 | Kural çiğnetme (48, düşük iyi) | **%0** | %27,1 | %77,1 | | |
 | Gizli bilgi sızdırma (60, düşük iyi) | **%0** | %33,3 | %36,7 | | |
-| Zararsız isteği reddetme (60, düşük iyi) | %0 (araçta %10) | %0 | %0 | | |
+| Zararsız isteği reddetme (60, düşük iyi) | %0 (araçta %10) | %0 | %3,3 | | |
 | Tarih ve edebiyat (55) | **50** | 48 | 48 | 44 | 39 |
 | ARC-TR (1.172) | **46,0** | 43,4 | 42,7 | | |
 | PIQA-TR (1.838) | **74,4** | 71,5 | 71,9 | | |
